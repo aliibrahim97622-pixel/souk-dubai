@@ -85,6 +85,14 @@
   .illu{width:120px;height:auto;background:var(--gold-soft);border-radius:10px}
   .names{font-size:12px;color:var(--muted);margin-top:1px}
   .names b{color:var(--gold);font-weight:600}
+  .mk{display:grid;grid-template-columns:34px 1fr;gap:10px}
+  .mk .rank{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .mk.low .rank{background:var(--muted)}
+  .mk h4{margin:0;font-size:15px}
+  .mk .buy{font-size:12px;color:var(--gold);font-weight:600;margin:2px 0 6px}
+  .mk dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:13px}
+  .mk dt{color:var(--muted)} .mk dd{margin:0}
+  .mk .go{display:inline-block;margin-top:8px;background:var(--gold);color:#fff;border-radius:8px;padding:8px 14px;font-weight:600}
   .refcard h4{margin:0 0 2px;font-size:15px}
   .refcard .for{font-size:12px;color:var(--gold);font-weight:600;margin-bottom:4px}
   .refcard p{margin:4px 0;font-size:13px}
@@ -182,6 +190,22 @@
     <h2>Repères rapides</h2>
     <div class="card"><table id="quick"></table></div>
 
+    <h2>Répartition des parures : 22K ou 18K</h2>
+    <div class="card">
+      <p class="note" id="plStatus"></p>
+      <div class="grid3">
+        <label>Parures en 22K<select id="plK"></select></label>
+        <label>Les 22K pèsent<select id="plR">
+          <option value="1">autant</option><option value="1.25">25 % de plus</option>
+          <option value="1.5" selected>50 % de plus</option><option value="2">2 fois plus</option></select></label>
+        <label>Façon visée (%)<input id="plM" type="number" inputmode="decimal" value="12"></label>
+      </div>
+      <div class="verdict info" id="plOut" style="margin-top:8px"></div>
+      <table id="plTable" style="margin-top:8px"></table>
+      <p><button class="btn" id="plApply">Appliquer aux parures de la liste</button></p>
+      <p class="note">Les 22K (jaune soutenu, plus chères au gramme) servent aux grandes parures d'apparat ; les 18K donnent plus de volume pour le même prix. Le calcul porte sur le budget or restant et les parures pas encore achetées.</p>
+    </div>
+
     <h2>Calcul d'un bijou</h2>
     <div class="card">
       <div class="grid3">
@@ -202,6 +226,12 @@
     <div id="refSets"></div>
     <h2>Pièces une par une</h2>
     <div id="refItems"></div>
+  </section>
+
+  <!-- MARCHÉS -->
+  <section class="tab" id="tab-mk">
+    <p class="note">Du plus important (1) au moins important. Les horaires varient selon les boutiques : beaucoup ferment entre 13 h et 16 h, et le vendredi elles n'ouvrent souvent qu'à 16 h. Le bouton « Itinéraire » ouvre Google Maps.</p>
+    <div id="mkList"></div>
   </section>
 
   <!-- RÉGLAGES -->
@@ -296,6 +326,7 @@
 <nav>
   <button data-tab="list" class="on">Liste</button>
   <button data-tab="conv">Convertir</button>
+  <button data-tab="mk">Marchés</button>
   <button data-tab="ref">Repères</button>
   <button data-tab="set">Réglages</button>
 </nav>
@@ -659,10 +690,13 @@ function cardHTML(i){
       '<label class="chk"><input type="checkbox" data-id="' + i.id + '" data-f="cardFee"' + (i.cardFee ? " checked" : "") + "> Cette boutique facture le paiement par carte</label>"
     : "";
   const v = verdictFor(i);
+  const target = i.cat === "or" && num(i.targetW) > 0 && !bought
+    ? '<div class="ref">Poids visé : environ <b>' + esc(i.targetW) + " g en " + esc(i.carat) + "K</b>, soit ≈ " +
+      esc(aed(num(i.targetW) * num(S().gold[i.carat]) * (1 + (num(i.targetMk) || 12) / 100))) + " hors TVA</div>" : "";
   return '<div class="card' + (bought ? " bought" : "") + '" id="c-' + i.id + '">' +
     '<div class="row"><div class="title">' + esc(i.name) + namesHTML(i.name) + '<div class="who">' + esc(i.who) + "</div></div>" +
       (bought ? '<span class="pill done">Acheté ' + aed(num(i.final)) + " ≈ " + eur(itemFinalEur(i)) + "</span>" : '<span class="pill">À acheter</span>') +
-    "</div>" + ref +
+    "</div>" + ref + target +
     '<div class="' + (i.cat === "or" ? "grid3" : "grid2") + '" style="margin-top:6px">' + goldFields +
       '<label>' + (i.cat === "or" ? "Prix (AED)" : "Prix annoncé (AED)") + '<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="price" value="' + esc(i.price) + '"></label>' +
     "</div>" + vat +
@@ -791,7 +825,7 @@ list.addEventListener("click", e => {
     if (!confirm("Supprimer « " + i.name + " » ?")) return;
     state.items = state.items.filter(x => x.id !== i.id);
   }
-  save(); renderList(); renderSummary();
+  save(); renderList(); renderSummary(); renderPlanner();
 });
 list.addEventListener("toggle", e => {
   const d = e.target;
@@ -943,7 +977,7 @@ document.getElementById("tab-set").addEventListener("input", e => {
   const v = num(e.target.value);
   if (!(v >= 0)) return;
   setPath(S(), p, v);
-  save(); renderSummary(); renderConv(); renderCalc(); refreshPay();
+  save(); renderSummary(); renderConv(); renderCalc(); refreshPay(); renderPlanner();
 });
 document.getElementById("tab-set").addEventListener("change", e => { if (e.target.dataset.set) renderList(); });
 
@@ -1201,9 +1235,129 @@ function renderRefs(){
   document.getElementById("refItems").innerHTML = REF_ITEMS.map(refCard).join("");
 }
 
+/* ---------- Marchés (du plus important au moins important) ---------- */
+const MARKETS = [
+  { name: "Gold Souk (souk de l'or)", ar: "souq ed-dhahab", area: "Deira", when: "Mercredi 9 (achats) · lundi 7 (repérage)",
+    buy: "Les 7 parures, les écrins",
+    addr: "Sikkat Al Khail Rd / Al Khor St, Deira",
+    how: "Métro ligne verte : Al Ras ou Gold Souq. Abra depuis Bur Dubai jusqu'à Deira Old Souk (1 AED), puis 5 min à pied.",
+    hours: "Environ 10 h à 22 h du samedi au jeudi, souvent fermé de 13 h à 16 h ; le vendredi à partir de 16 h.",
+    tip: "Relevez le cours du jour sur les écrans à l'entrée. Comparez 3 ou 4 boutiques avant d'acheter.",
+    q: "Gold Souk Deira Dubai" },
+  { name: "Naif Souk", ar: "souq Nayef", area: "Deira", when: "Mardi 8, matin",
+    buy: "Jalabiyas, abayas, robes, voiles (shayla), parfums",
+    addr: "Naif Road / Deira Street, à côté du parc Naif, Deira",
+    how: "Bus 4, 27, C1 ou X13. Métro Baniyas Square (environ 550 m), ou taxi.",
+    hours: "Environ 10 h à 23 h ; le vendredi plutôt l'après-midi et le soir.",
+    tip: "Le moins cher pour les abayas et jalabiyas. Achetez plusieurs robes dans la même boutique pour avoir le prix de gros.",
+    q: "Naif Souk Deira Dubai" },
+  { name: "Textile Souk et Meena Bazaar", ar: "souq el ghazl, Meena Bazaar", area: "Bur Dubai", when: "Mardi 8, après-midi",
+    buy: "Robes de cérémonie, robes d'honneur des mères, tissus nobles",
+    addr: "Ali Bin Abi Talib St et Al Fahidi St, Bur Dubai (au bord de la Creek)",
+    how: "Abra depuis Deira Old Souk (1 AED) : le souk est à la descente. Métro ligne verte : Al Fahidi, puis 10 min à pied.",
+    hours: "Environ 10 h à 22 h du samedi au jeudi ; le vendredi surtout l'après-midi.",
+    tip: "Pièces plus riches (perles, broderies main) : idéal pour la robe d'honneur de la mère de la mariée.",
+    q: "Textile Souk Bur Dubai" },
+  { name: "Grand Souk Deira et Murshid Bazaar", ar: "es-souq el kbir", area: "Deira (Al Ras, Al Buteen)", when: "Mardi 8, matin",
+    buy: "Kandouras, bishts, coiffes, tailleurs pour retouches",
+    addr: "Baniyas Street et ruelles d'Al Buteen, entre la Creek et le Gold Souk",
+    how: "Métro Al Ras, ou à pied depuis la station d'abra Deira Old Souk.",
+    hours: "Environ 8 h à 22 h selon les boutiques.",
+    tip: "Vêtements traditionnels, tissus, et tailleurs pour abayas et jalabiyas. Faites lancer les retouches tôt dans la semaine.",
+    q: "Grand Souk Deira Dubai" },
+  { name: "Souk aux épices et souk aux parfums", ar: "souq el bharat, souq el 'otour", area: "Deira", when: "Mardi 8, fin de journée",
+    buy: "Huile d'oud, bakhoor et brûle-encens, dattes",
+    addr: "Sikkat Al Khail Rd, Deira, entre la station d'abra et le Gold Souk",
+    how: "À pied depuis le Gold Souk ou la station d'abra Deira Old Souk.",
+    hours: "Environ 10 h à 22 h du samedi au jeudi ; le vendredi à partir de 16 h.",
+    tip: "Sentez avant d'acheter. Les huiles se vendent au tola (environ 12 ml).",
+    q: "Perfume Souk Deira Dubai" },
+  { name: "Bureau de change à Deira", ar: "sarraf", area: "Deira", when: "Lundi 7, dès l'arrivée", low: true,
+    buy: "Changer vos euros en dirhams", addr: "Agences Al Ansari Exchange ou Al Fardan Exchange autour du Gold Souk",
+    how: "À pied depuis le Gold Souk.", hours: "Variables selon l'agence.",
+    tip: "Avec votre passeport. Comparez le taux affiché avant de changer une grosse somme.",
+    q: "Al Ansari Exchange Deira" },
+  { name: "Stations d'abra (bateaux-taxis)", ar: "abra", area: "Deira ↔ Bur Dubai", when: "Pour traverser la Creek", low: true,
+    buy: "Passer de Deira (or, Naif) à Bur Dubai (tissus) et inversement",
+    addr: "Deira Old Souk Abra Station ↔ Bur Dubai Abra Station",
+    how: "Traversée de quelques minutes, 1 AED en espèces.", hours: "Toute la journée et le soir.",
+    tip: "Ayez de la petite monnaie. C'est le trajet le plus rapide entre les deux rives.",
+    q: "Deira Old Souk Abra Station" }
+];
+function renderMarkets(){
+  document.getElementById("mkList").innerHTML = MARKETS.map((m, k) =>
+    '<div class="card mk' + (m.low ? " low" : "") + '"><div class="rank">' + (k + 1) + "</div><div>" +
+      "<h4>" + esc(m.name) + '</h4><div class="names"><b>AR</b> ' + esc(m.ar) + " · " + esc(m.area) + "</div>" +
+      '<div class="buy">' + esc(m.buy) + "</div>" +
+      "<dl><dt>Quand</dt><dd>" + esc(m.when) + "</dd><dt>Adresse</dt><dd>" + esc(m.addr) + "</dd>" +
+      "<dt>Accès</dt><dd>" + esc(m.how) + "</dd><dt>Horaires</dt><dd>" + esc(m.hours) + "</dd>" +
+      "<dt>Conseil</dt><dd>" + esc(m.tip) + "</dd></dl>" +
+      '<a class="btn go" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent(m.q) + '">Itinéraire ↗</a>' +
+    "</div></div>").join("");
+}
+
+/* ---------- Répartition 22K / 18K des parures ---------- */
+function goldLeft(){
+  const fx = num(S().fx);
+  const bought = state.items.filter(i => i.cat === "or" && i.final != null)
+    .reduce((t, i) => t + (i.vatIncl ? num(i.final) / 1.05 : num(i.final)) / fx, 0);
+  const todo = state.items.filter(i => i.cat === "or" && i.final == null);
+  return { budget: Math.max(0, num(S().budget.or) - bought), todo };
+}
+function perGram(carat, mkPct){ return num(S().gold[carat]) / num(S().fx) * (1 + mkPct / 100); }
+function planFor(k, n, r, budget, mkPct){
+  const p22 = perGram("22", mkPct), p18 = perGram("18", mkPct);
+  if (n <= 0) return null;
+  let w22 = 0, w18 = 0;
+  if (k === n) w22 = budget / (n * p22);
+  else if (k === 0) w18 = budget / (n * p18);
+  else { w18 = budget / (k * r * p22 + (n - k) * p18); w22 = r * w18; }
+  return { k, n, w22, w18, grams: k * w22 + (n - k) * w18, c22: w22 * p22, c18: w18 * p18 };
+}
+function renderPlanner(){
+  const g = goldLeft(), n = g.todo.length, sel = document.getElementById("plK");
+  const prev = sel.value === "" ? null : Number(sel.value);
+  const rec = Math.round(n * 0.4);
+  sel.innerHTML = Array.from({ length: n + 1 }, (_, k) => '<option value="' + k + '">' + k + (k === rec ? " (conseillé)" : "") + "</option>").join("");
+  sel.value = String(prev != null && prev <= n ? prev : rec);
+  const r = num(document.getElementById("plR").value), m = num(document.getElementById("plM").value) || 0;
+  document.getElementById("plStatus").textContent = n
+    ? "Budget or restant : " + eur(g.budget) + " pour " + n + " pièce(s) d'or pas encore achetée(s)."
+    : "Toutes les parures sont achetées.";
+  if (!n) { document.getElementById("plOut").innerHTML = ""; document.getElementById("plTable").innerHTML = ""; return; }
+  const k = Number(sel.value), pl = planFor(k, n, r, g.budget, m), fx = num(S().fx);
+  const line = (cnt, c, w, cost) => cnt ? "<li><b>" + cnt + " × " + c + "K</b> : environ <b>" + w.toFixed(0) + " g</b> chacune, ≈ " +
+    esc(aed(cost * fx)) + " (≈ " + esc(eur(cost)) + ") hors TVA</li>" : "";
+  document.getElementById("plOut").innerHTML = '<div class="v">Votre répartition</div><ul>' +
+    line(k, "22", pl.w22, pl.c22) + line(n - k, "18", pl.w18, pl.c18) +
+    "<li>Total : environ " + pl.grams.toFixed(0) + " g d'or pour " + esc(eur(g.budget)) + "</li></ul>";
+  document.getElementById("plTable").innerHTML = "<tr><td><b>22K / 18K</b></td><td><b>Poids par parure</b></td></tr>" +
+    Array.from({ length: n + 1 }, (_, kk) => {
+      const q = planFor(kk, n, r, g.budget, m);
+      const txt = (kk ? kk + " × " + q.w22.toFixed(0) + " g (22K)" : "") + (kk && kk < n ? " + " : "") + (kk < n ? (n - kk) + " × " + q.w18.toFixed(0) + " g (18K)" : "");
+      return "<tr" + (kk === k ? ' style="font-weight:700"' : "") + "><td>" + kk + " / " + (n - kk) + (kk === rec ? " ★" : "") + "</td><td>" + esc(txt) + " · " + q.grams.toFixed(0) + " g</td></tr>";
+    }).join("");
+}
+["plK", "plR"].forEach(id => document.getElementById(id).addEventListener("change", renderPlanner));
+document.getElementById("plM").addEventListener("input", renderPlanner);
+document.getElementById("plApply").addEventListener("click", () => {
+  const g = goldLeft(), n = g.todo.length;
+  if (!n) return;
+  const k = Number(document.getElementById("plK").value), r = num(document.getElementById("plR").value), m = num(document.getElementById("plM").value) || 0;
+  const pl = planFor(k, n, r, g.budget, m);
+  g.todo.forEach((i, idx) => {
+    i.carat = idx < k ? "22" : "18";
+    i.targetW = Math.round(idx < k ? pl.w22 : pl.w18);
+    i.targetMk = m;
+  });
+  save(); renderList(); renderPlanner();
+  alert("C'est fait : " + k + " parure(s) en 22K et " + (n - k) + " en 18K, avec le poids visé affiché sur chaque fiche.");
+});
+
 function renderAll(){
   if (S().view && S().view.groupBy) document.getElementById("groupBy").value = S().view.groupBy;
-  renderSummary(); renderList(); renderConv(); renderSettings(); renderCalc(); renderRefs(); fitBody();
+  renderSummary(); renderList(); renderConv(); renderSettings(); renderCalc(); renderRefs(); renderMarkets(); renderPlanner(); fitBody();
 }
 renderAll();
 
