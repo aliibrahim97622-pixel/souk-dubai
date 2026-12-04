@@ -166,8 +166,8 @@
         <label>Pour qui<input id="newWho" placeholder="ex. Sœur du marié"></label>
         <label id="newCaratBox">Carats
           <select id="newCarat"><option>22</option><option>18</option><option>21</option><option>24</option></select></label>
-        <label id="newLowBox">Repère bas (AED)<input id="newLow" type="number" inputmode="decimal"></label>
-        <label id="newHighBox">Repère haut (AED)<input id="newHigh" type="number" inputmode="decimal"></label>
+        <label id="newLowBox">Repère bas (AED)<input id="newLow" type="text" inputmode="decimal"></label>
+        <label id="newHighBox">Repère haut (AED)<input id="newHigh" type="text" inputmode="decimal"></label>
       </div>
       <div id="newSetBox" hidden>
         <label class="chk" style="margin-top:8px"><input type="checkbox" id="newSplit" checked> Une ligne par pièce (conseillé : verdict et facture pièce par pièce)</label>
@@ -182,8 +182,8 @@
     <h2>Convertisseur</h2>
     <div class="card">
       <div class="grid2">
-        <label>Dirhams (AED)<input id="cAed" class="big" type="number" inputmode="decimal" placeholder="0"></label>
-        <label>Euros (€)<input id="cEur" class="big" type="number" inputmode="decimal" placeholder="0"></label>
+        <label>Dirhams (AED)<input id="cAed" class="big" type="text" inputmode="decimal" placeholder="0"></label>
+        <label>Euros (€)<input id="cEur" class="big" type="text" inputmode="decimal" placeholder="0"></label>
       </div>
       <p class="note" id="fxNote"></p>
     </div>
@@ -198,7 +198,7 @@
         <label>Les 22K pèsent<select id="plR">
           <option value="1">autant</option><option value="1.25">25 % de plus</option>
           <option value="1.5" selected>50 % de plus</option><option value="2">2 fois plus</option></select></label>
-        <label>Façon visée (%)<input id="plM" type="number" inputmode="decimal" value="12"></label>
+        <label>Façon visée (%)<input id="plM" type="text" inputmode="decimal" value="12"></label>
       </div>
       <div class="verdict info" id="plOut" style="margin-top:8px"></div>
       <table id="plTable" style="margin-top:8px"></table>
@@ -209,9 +209,9 @@
     <h2>Calcul d'un bijou</h2>
     <div class="card">
       <div class="grid3">
-        <label>Poids (g)<input id="gW" type="number" inputmode="decimal"></label>
+        <label>Poids (g)<input id="gW" type="text" inputmode="decimal"></label>
         <label>Carats<select id="gK"><option>22</option><option>18</option><option>21</option><option>24</option></select></label>
-        <label>Prix (AED)<input id="gP" type="number" inputmode="decimal"></label>
+        <label>Prix (AED)<input id="gP" type="text" inputmode="decimal"></label>
       </div>
       <label class="chk" style="margin-top:6px"><input type="checkbox" id="gV"> Prix annoncé TVA comprise</label>
       <div class="verdict" id="gOut"></div>
@@ -238,39 +238,39 @@
   <section class="tab" id="tab-set">
     <h2>Change et cours de l'or</h2>
     <div class="card">
-      <label>AED pour 1 €<input data-set="fx" type="number" inputmode="decimal" step="0.01"></label>
+      <label>AED pour 1 €<input data-set="fx" type="text" inputmode="decimal" step="0.01"></label>
       <h3>Cours du gramme du jour (AED), écrans du Gold Souk</h3>
       <div class="grid2">
-        <label>24K<input data-set="gold.24" type="number" inputmode="decimal"></label>
-        <label>22K<input data-set="gold.22" type="number" inputmode="decimal"></label>
-        <label>21K<input data-set="gold.21" type="number" inputmode="decimal"></label>
-        <label>18K<input data-set="gold.18" type="number" inputmode="decimal"></label>
+        <label>24K<input data-set="gold.24" type="text" inputmode="decimal"></label>
+        <label>22K<input data-set="gold.22" type="text" inputmode="decimal"></label>
+        <label>21K<input data-set="gold.21" type="text" inputmode="decimal"></label>
+        <label>18K<input data-set="gold.18" type="text" inputmode="decimal"></label>
       </div>
       <p class="note">Valeurs de départ : cours du 1er décembre 2026. Mettez-les à jour chaque matin.</p>
     </div>
 
     <h2>Budgets (€)</h2>
     <div class="card grid2">
-      <label>Or<input data-set="budget.or" type="number" inputmode="decimal"></label>
-      <label>Tenues, parfums, autres<input data-set="budget.tenues" type="number" inputmode="decimal"></label>
+      <label>Or<input data-set="budget.or" type="text" inputmode="decimal"></label>
+      <label>Tenues, parfums, autres<input data-set="budget.tenues" type="text" inputmode="decimal"></label>
     </div>
 
     <h2>Moyens de paiement (€)</h2>
     <div class="card">
       <div class="grid2">
-        <label>Espèces emportées<input data-set="budget.cash" type="number" inputmode="decimal"></label>
-        <label>Sur la carte Revolut<input data-set="budget.card" type="number" inputmode="decimal"></label>
-        <label>Espèces à garder (taxis, repas)<input data-set="budget.cashReserve" type="number" inputmode="decimal"></label>
-        <label>Frais carte des bijoutiers (%)<input data-set="cardFeePct" type="number" inputmode="decimal" step="0.5"></label>
+        <label>Espèces emportées<input data-set="budget.cash" type="text" inputmode="decimal"></label>
+        <label>Sur la carte Revolut<input data-set="budget.card" type="text" inputmode="decimal"></label>
+        <label>Espèces à garder (taxis, repas)<input data-set="budget.cashReserve" type="text" inputmode="decimal"></label>
+        <label>Frais carte des bijoutiers (%)<input data-set="cardFeePct" type="text" inputmode="decimal" step="0.5"></label>
       </div>
       <p class="note">Règle suivie : les espèces vont d'abord aux souks (tenues, parfums), où elles font baisser les prix. L'or se paie par carte, sauf si la boutique facture la carte : on y met alors les espèces qui ne servent pas aux tenues restantes.</p>
     </div>
 
     <h2>Seuils de façon pour l'or (%)</h2>
     <div class="card grid3">
-      <label>Très bonne affaire ≤<input data-set="mk.great" type="number" inputmode="decimal"></label>
-      <label>Bon prix ≤<input data-set="mk.good" type="number" inputmode="decimal"></label>
-      <label>Négociable ≤<input data-set="mk.nego" type="number" inputmode="decimal"></label>
+      <label>Très bonne affaire ≤<input data-set="mk.great" type="text" inputmode="decimal"></label>
+      <label>Bon prix ≤<input data-set="mk.good" type="text" inputmode="decimal"></label>
+      <label>Négociable ≤<input data-set="mk.nego" type="text" inputmode="decimal"></label>
     </div>
 
     <h2>Taxes à l'arrivée (estimation)</h2>
@@ -279,19 +279,19 @@
       <table id="taxDetail"></table>
       <h3>France (arrivée depuis Dubaï)</h3>
       <div class="grid2">
-        <label>Taxe sur l'or (%)<input data-set="tax.frGold" type="number" inputmode="decimal" step="0.1"></label>
-        <label>Taxe sur les vêtements (%)<input data-set="tax.frCloth" type="number" inputmode="decimal" step="0.1"></label>
-        <label>Voyageurs<input data-set="tax.frTravellers" type="number" inputmode="numeric"></label>
-        <label>Franchise par voyageur (€)<input data-set="tax.frFranchise" type="number" inputmode="decimal"></label>
+        <label>Taxe sur l'or (%)<input data-set="tax.frGold" type="text" inputmode="decimal" step="0.1"></label>
+        <label>Taxe sur les vêtements (%)<input data-set="tax.frCloth" type="text" inputmode="decimal" step="0.1"></label>
+        <label>Voyageurs<input data-set="tax.frTravellers" type="text" inputmode="numeric"></label>
+        <label>Franchise par voyageur (€)<input data-set="tax.frFranchise" type="text" inputmode="decimal"></label>
       </div>
       <h3>Mayotte (arrivée depuis la métropole)</h3>
       <div class="grid2">
-        <label>Octroi de mer + OMR (%)<input data-set="tax.myRate" type="number" inputmode="decimal" step="0.5"></label>
-        <label>Part de l'or qui va à Mayotte (%)<input data-set="tax.myGoldShare" type="number" inputmode="decimal"></label>
-        <label>Tenues qui vont à Mayotte (€)<input data-set="tax.myCloth" type="number" inputmode="decimal"></label>
-        <label>Voyageurs portant 1 000 € max<input data-set="tax.myTravellers" type="number" inputmode="numeric"></label>
-        <label>Franchise par voyageur (€)<input data-set="tax.myFranchise" type="number" inputmode="decimal"></label>
-        <label>Prévu pour les taxes au Crédit Agricole (€)<input data-set="tax.reserve" type="number" inputmode="decimal"></label>
+        <label>Octroi de mer + OMR (%)<input data-set="tax.myRate" type="text" inputmode="decimal" step="0.5"></label>
+        <label>Part de l'or qui va à Mayotte (%)<input data-set="tax.myGoldShare" type="text" inputmode="decimal"></label>
+        <label>Tenues qui vont à Mayotte (€)<input data-set="tax.myCloth" type="text" inputmode="decimal"></label>
+        <label>Voyageurs portant 1 000 € max<input data-set="tax.myTravellers" type="text" inputmode="numeric"></label>
+        <label>Franchise par voyageur (€)<input data-set="tax.myFranchise" type="text" inputmode="decimal"></label>
+        <label>Prévu pour les taxes au Crédit Agricole (€)<input data-set="tax.reserve" type="text" inputmode="decimal"></label>
       </div>
     </div>
 
@@ -403,7 +403,15 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch
 
 /* ---------- Formats ---------- */
 const S = () => state.settings;
-function num(v){ if (v === null || v === undefined || v === "") return NaN; return parseFloat(String(v).replace(",", ".")); }
+function num(v){
+  if (v === null || v === undefined || v === "") return NaN;
+  if (typeof v === "number") return v;
+  // Accepte « 2447,40 », « 2 447,40 », « 2447.40 », « 1.200,50 » et ignore les lettres (€, AED, E…)
+  let t = String(v).replace(/[\s\u00a0\u202f]/g, "").replace(/[^0-9.,-]/g, "");
+  if (t.includes(",") && t.includes(".")) t = t.lastIndexOf(",") > t.lastIndexOf(".") ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+  else t = t.replace(",", ".");
+  return parseFloat(t);
+}
 function aed(n){ return Math.round(n).toLocaleString("fr-FR") + " AED"; }
 function eur(n){ return Math.round(n).toLocaleString("fr-FR") + " €"; }
 function pct(n){ return (n * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %"; }
@@ -680,7 +688,7 @@ function cardHTML(i){
   const ref = i.cat === "or" ? "" :
     (num(i.high) > 0 ? '<div class="ref">Repère : ' + esc(i.low || 0) + " à " + esc(i.high) + " AED</div>" : "");
   const goldFields = i.cat === "or"
-    ? '<label>Poids (g)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="weight" value="' + esc(i.weight) + '"></label>' +
+    ? '<label>Poids (g)<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="weight" value="' + esc(i.weight) + '"></label>' +
       '<label>Carats<select data-id="' + i.id + '" data-f="carat">' +
         ["22","18","21","24"].map(k => "<option" + (String(i.carat) === k ? " selected" : "") + ">" + k + "</option>").join("") +
       "</select></label>"
@@ -698,7 +706,7 @@ function cardHTML(i){
       (bought ? '<span class="pill done">Acheté ' + aed(num(i.final)) + " ≈ " + eur(itemFinalEur(i)) + "</span>" : '<span class="pill">À acheter</span>') +
     "</div>" + ref + target +
     '<div class="' + (i.cat === "or" ? "grid3" : "grid2") + '" style="margin-top:6px">' + goldFields +
-      '<label>' + (i.cat === "or" ? "Prix (AED)" : "Prix annoncé (AED)") + '<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="price" value="' + esc(i.price) + '"></label>' +
+      '<label>' + (i.cat === "or" ? "Prix (AED)" : "Prix annoncé (AED)") + '<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="price" value="' + esc(i.price) + '"></label>' +
     "</div>" + vat +
     '<div class="verdict ' + (v ? v.level : "") + '" id="v-' + i.id + '">' + verdictHTML(v) + "</div>" +
     (bought
@@ -715,12 +723,12 @@ function cardHTML(i){
         '<label>Nom<input data-id="' + i.id + '" data-f="name" value="' + esc(i.name) + '"></label>' +
         '<label>Pour qui<input data-id="' + i.id + '" data-f="who" value="' + esc(i.who) + '"></label>' +
         (i.cat === "or" ? "" :
-          '<label>Repère bas (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="low" value="' + esc(i.low) + '"></label>' +
-          '<label>Repère haut (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="high" value="' + esc(i.high) + '"></label>') +
-        '<label>Prix final payé (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="final" value="' + esc(i.final == null ? "" : i.final) + '"></label>' +
+          '<label>Repère bas (AED)<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="low" value="' + esc(i.low) + '"></label>' +
+          '<label>Repère haut (AED)<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="high" value="' + esc(i.high) + '"></label>') +
+        '<label>Prix final payé (AED)<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="final" value="' + esc(i.final == null ? "" : i.final) + '"></label>' +
         (bought
-          ? '<label>Dont espèces (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="paidCash" value="' + esc(i.paidCash == null ? "" : i.paidCash) + '"></label>' +
-            '<label>Dont carte (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="paidCard" value="' + esc(i.paidCard == null ? "" : i.paidCard) + '"></label>'
+          ? '<label>Dont espèces (AED)<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="paidCash" value="' + esc(i.paidCash == null ? "" : i.paidCash) + '"></label>' +
+            '<label>Dont carte (AED)<input type="text" inputmode="decimal" data-id="' + i.id + '" data-f="paidCard" value="' + esc(i.paidCard == null ? "" : i.paidCard) + '"></label>'
           : "") +
       "</div>" +
       '<p><button class="btn danger" data-act="del" data-id="' + i.id + '">Supprimer cet article</button></p>' +
@@ -946,8 +954,8 @@ fillTypes();
 
 /* ---------- Convertisseur ---------- */
 const cAed = document.getElementById("cAed"), cEur = document.getElementById("cEur");
-cAed.addEventListener("input", () => { const a = num(cAed.value); cEur.value = a > 0 ? (a / num(S().fx)).toFixed(2) : ""; });
-cEur.addEventListener("input", () => { const e = num(cEur.value); cAed.value = e > 0 ? (e * num(S().fx)).toFixed(0) : ""; });
+cAed.addEventListener("input", () => { const a = num(cAed.value); cEur.value = a > 0 ? fmt2(a / num(S().fx)) : ""; });
+cEur.addEventListener("input", () => { const e = num(cEur.value); cAed.value = e > 0 ? fmt2(e * num(S().fx)) : ""; });
 
 function renderConv(){
   const fx = num(S().fx);
@@ -1320,7 +1328,9 @@ function renderPlanner(){
   const prev = sel.value === "" ? null : Number(sel.value);
   const rec = Math.round(n * 0.4);
   sel.innerHTML = Array.from({ length: n + 1 }, (_, k) => '<option value="' + k + '">' + k + (k === rec ? " (conseillé)" : "") + "</option>").join("");
-  sel.value = String(prev != null && prev <= n ? prev : rec);
+  const hasApplied = g.todo.some(i => num(i.targetW) > 0);
+  const applied = g.todo.filter(i => num(i.targetW) > 0 && String(i.carat) === "22").length;
+  sel.value = String(sel.dataset.user === "1" && prev != null && prev <= n ? prev : (hasApplied ? applied : rec));
   const r = num(document.getElementById("plR").value), m = num(document.getElementById("plM").value) || 0;
   document.getElementById("plStatus").textContent = n
     ? "Budget or restant : " + eur(g.budget) + " pour " + n + " pièce(s) d'or pas encore achetée(s)."
@@ -1339,7 +1349,8 @@ function renderPlanner(){
       return "<tr" + (kk === k ? ' style="font-weight:700"' : "") + "><td>" + kk + " / " + (n - kk) + (kk === rec ? " ★" : "") + "</td><td>" + esc(txt) + " · " + q.grams.toFixed(0) + " g</td></tr>";
     }).join("");
 }
-["plK", "plR"].forEach(id => document.getElementById(id).addEventListener("change", renderPlanner));
+document.getElementById("plK").addEventListener("change", e => { e.target.dataset.user = "1"; renderPlanner(); });
+document.getElementById("plR").addEventListener("change", renderPlanner);
 document.getElementById("plM").addEventListener("input", renderPlanner);
 document.getElementById("plApply").addEventListener("click", () => {
   const g = goldLeft(), n = g.todo.length;
@@ -1351,6 +1362,7 @@ document.getElementById("plApply").addEventListener("click", () => {
     i.targetW = Math.round(idx < k ? pl.w22 : pl.w18);
     i.targetMk = m;
   });
+  document.getElementById("plK").dataset.user = "";
   save(); renderList(); renderPlanner();
   alert("C'est fait : " + k + " parure(s) en 22K et " + (n - k) + " en 18K, avec le poids visé affiché sur chaque fiche.");
 });
