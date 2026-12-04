@@ -22,8 +22,9 @@
       --nego:#ffd27a; --nego-bg:#3d2f12; --high:#ff9a9a; --high-bg:#3e1b1b; }
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);
-    padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+    padding-bottom:140px}
   header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
   header h1{font-size:18px;margin:0 0 6px}
   .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px}
@@ -31,8 +32,23 @@
   .stat b{display:block;font-size:15px}
   .stat.neg b{color:var(--high)}
   main{padding:12px 14px;max-width:720px;margin:0 auto}
-  nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);
-    padding-bottom:env(safe-area-inset-bottom);z-index:5}
+  footer{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+  nav{display:flex;border-top:1px solid var(--line)}
+  .calcbar{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;max-width:720px;margin:0 auto}
+  .calcbar .dir{flex:none;font:inherit;font-size:13px;font-weight:700;border:1px solid var(--gold);color:var(--gold);
+    background:none;border-radius:8px;padding:6px 8px}
+  .calcbar .screen{flex:1;min-width:0;text-align:right}
+  .calcbar .expr{font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl}
+  .calcbar .expr bdi{direction:ltr}
+  .calcbar .res{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .calcbar .res b{color:var(--gold);font-size:15px}
+  .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 12px 10px;max-width:720px;margin:0 auto}
+  .pad[hidden]{display:none}
+  .pad button{font:inherit;font-size:20px;padding:10px 0;border-radius:10px;border:1px solid var(--line);
+    background:var(--bg);color:var(--ink)}
+  .pad button.op{color:var(--gold);font-weight:700}
+  .pad button.eq{grid-column:span 2;background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
   nav button{flex:1;border:0;background:none;color:var(--muted);padding:12px 4px;font-size:14px}
   nav button.on{color:var(--gold);font-weight:700}
   .tab{display:none}.tab.on{display:block}
@@ -47,6 +63,8 @@
   label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
   input,select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-width:0}
   input[type=number]{width:100%}
+  .grid2>*,.grid3>*{min-width:0}
+  label>input:not([type=checkbox]),label>select{width:100%}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
   .chk{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--ink)}
@@ -57,12 +75,44 @@
   .verdict:empty{display:none}
   .verdict .v{font-weight:700;font-size:15px}
   .verdict ul{margin:4px 0 0;padding-left:18px}
+  .pay{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--gold-soft);font-size:13px}
+  .pay b{color:var(--gold)}
+  .pay .warn{color:var(--high);font-weight:600}
+  .wallet{grid-column:1 / -1;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+  .wallet b{color:var(--ink)}
+  .wallet .neg{color:var(--high)}
+  .refcard{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start}
+  .illu{width:120px;height:auto;background:var(--gold-soft);border-radius:10px}
+  .names{font-size:12px;color:var(--muted);margin-top:1px}
+  .names b{color:var(--gold);font-weight:600}
+  .refcard h4{margin:0 0 2px;font-size:15px}
+  .refcard .for{font-size:12px;color:var(--gold);font-weight:600;margin-bottom:4px}
+  .refcard p{margin:4px 0;font-size:13px}
+  .refcard ul{margin:4px 0;padding-left:18px;font-size:13px}
+  .refcard a{font-size:13px;color:var(--gold);font-weight:600}
+  .plan{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .plan-t{font-weight:700;font-size:13px;color:var(--gold);margin-bottom:4px}
+  .plan ol{margin:0;padding-left:20px}
+  .plan li{margin:4px 0;font-size:13px}
+  .plan i{color:var(--muted)}
   .great{background:var(--great-bg);color:var(--great)} .good{background:var(--good-bg);color:var(--good)}
   .nego{background:var(--nego-bg);color:var(--nego)} .high{background:var(--high-bg);color:var(--high)}
   .info{background:var(--gold-soft);color:var(--ink)}
   .pill{font-size:12px;border-radius:999px;padding:2px 8px;background:var(--gold-soft);color:var(--gold)}
   .pill.done{background:var(--great-bg);color:var(--great)}
   details summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:6px}
+  details.grp{margin:14px 0 4px}
+  details.grp > summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    margin:0;padding:8px 10px;border-radius:10px;background:var(--gold-soft);color:var(--gold);font-weight:700;
+    font-size:15px;text-transform:uppercase;letter-spacing:.03em}
+  details.grp > summary::-webkit-details-marker{display:none}
+  details.grp > summary::before{content:"▸";margin-right:6px}
+  details.grp[open] > summary::before{content:"▾"}
+  details.grp > summary .lbl{flex:1}
+  details.grp > summary .meta{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .sub{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px 2px;padding-bottom:3px;
+    border-bottom:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink)}
+  .sub span{font-size:12px;font-weight:400;color:var(--muted)}
   .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .big{font-size:28px;font-weight:700;padding:10px}
   table{width:100%;border-collapse:collapse;font-size:14px}
@@ -87,6 +137,10 @@
         <option value="parfum">Parfums et cadeaux</option>
         <option value="autre">Autres</option>
       </select>
+      <select id="groupBy" aria-label="Regrouper">
+        <option value="type">Par type, puis personne</option>
+        <option value="who">Par personne, puis type</option>
+      </select>
       <label class="chk"><input type="checkbox" id="hideBought"> Masquer les achats faits</label>
     </div>
     <div id="list"></div>
@@ -99,12 +153,17 @@
             <option value="tenue">Tenue</option><option value="or">Or</option>
             <option value="parfum">Parfum / cadeau</option><option value="autre">Autre</option>
           </select></label>
+        <label>Type<select id="newType"></select></label>
         <label>Nom<input id="newName" placeholder="ex. Abaya brodée"></label>
         <label>Pour qui<input id="newWho" placeholder="ex. Sœur du marié"></label>
-        <label>Carats (or)
+        <label id="newCaratBox">Carats
           <select id="newCarat"><option>22</option><option>18</option><option>21</option><option>24</option></select></label>
-        <label>Repère bas (AED)<input id="newLow" type="number" inputmode="decimal"></label>
-        <label>Repère haut (AED)<input id="newHigh" type="number" inputmode="decimal"></label>
+        <label id="newLowBox">Repère bas (AED)<input id="newLow" type="number" inputmode="decimal"></label>
+        <label id="newHighBox">Repère haut (AED)<input id="newHigh" type="number" inputmode="decimal"></label>
+      </div>
+      <div id="newSetBox" hidden>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="newSplit" checked> Une ligne par pièce (conseillé : verdict et facture pièce par pièce)</label>
+        <p class="note" id="newPreview"></p>
       </div>
       <p><button class="btn" id="addBtn">Ajouter</button></p>
     </div>
@@ -135,6 +194,16 @@
     </div>
   </section>
 
+  <!-- REPÈRES VISUELS -->
+  <section class="tab" id="tab-ref">
+    <div class="card note"><b>Lire l'arabe écrit ici :</b> « kh » se prononce comme la jota espagnole (khatim), « gh » comme un r grasseyé (ghoutra), « dh » comme le « th » anglais de <i>the</i> (dhahab), « ch » comme dans chat. Les vendeurs comprennent aussi très bien l'anglais.</div>
+    <p class="note">Dessins simplifiés pour reconnaître chaque pièce. Le lien « Voir des photos » ouvre une recherche d'images (il faut du réseau).</p>
+    <h2>Ensembles</h2>
+    <div id="refSets"></div>
+    <h2>Pièces une par une</h2>
+    <div id="refItems"></div>
+  </section>
+
   <!-- RÉGLAGES -->
   <section class="tab" id="tab-set">
     <h2>Change et cours de l'or</h2>
@@ -154,7 +223,17 @@
     <div class="card grid2">
       <label>Or<input data-set="budget.or" type="number" inputmode="decimal"></label>
       <label>Tenues, parfums, autres<input data-set="budget.tenues" type="number" inputmode="decimal"></label>
-      <label>Argent pour Dubaï (espèces + Revolut)<input data-set="budget.dubai" type="number" inputmode="decimal"></label>
+    </div>
+
+    <h2>Moyens de paiement (€)</h2>
+    <div class="card">
+      <div class="grid2">
+        <label>Espèces emportées<input data-set="budget.cash" type="number" inputmode="decimal"></label>
+        <label>Sur la carte Revolut<input data-set="budget.card" type="number" inputmode="decimal"></label>
+        <label>Espèces à garder (taxis, repas)<input data-set="budget.cashReserve" type="number" inputmode="decimal"></label>
+        <label>Frais carte des bijoutiers (%)<input data-set="cardFeePct" type="number" inputmode="decimal" step="0.5"></label>
+      </div>
+      <p class="note">Règle suivie : les espèces vont d'abord aux souks (tenues, parfums), où elles font baisser les prix. L'or se paie par carte, sauf si la boutique facture la carte : on y met alors les espèces qui ne servent pas aux tenues restantes.</p>
     </div>
 
     <h2>Seuils de façon pour l'or (%)</h2>
@@ -162,6 +241,28 @@
       <label>Très bonne affaire ≤<input data-set="mk.great" type="number" inputmode="decimal"></label>
       <label>Bon prix ≤<input data-set="mk.good" type="number" inputmode="decimal"></label>
       <label>Négociable ≤<input data-set="mk.nego" type="number" inputmode="decimal"></label>
+    </div>
+
+    <h2>Taxes à l'arrivée (estimation)</h2>
+    <div class="card">
+      <p class="note">Calculées en direct sur les achats marqués « Acheté ». Les taux de Mayotte sont à confirmer avec la douane (0 800 94 40 40).</p>
+      <table id="taxDetail"></table>
+      <h3>France (arrivée depuis Dubaï)</h3>
+      <div class="grid2">
+        <label>Taxe sur l'or (%)<input data-set="tax.frGold" type="number" inputmode="decimal" step="0.1"></label>
+        <label>Taxe sur les vêtements (%)<input data-set="tax.frCloth" type="number" inputmode="decimal" step="0.1"></label>
+        <label>Voyageurs<input data-set="tax.frTravellers" type="number" inputmode="numeric"></label>
+        <label>Franchise par voyageur (€)<input data-set="tax.frFranchise" type="number" inputmode="decimal"></label>
+      </div>
+      <h3>Mayotte (arrivée depuis la métropole)</h3>
+      <div class="grid2">
+        <label>Octroi de mer + OMR (%)<input data-set="tax.myRate" type="number" inputmode="decimal" step="0.5"></label>
+        <label>Part de l'or qui va à Mayotte (%)<input data-set="tax.myGoldShare" type="number" inputmode="decimal"></label>
+        <label>Tenues qui vont à Mayotte (€)<input data-set="tax.myCloth" type="number" inputmode="decimal"></label>
+        <label>Voyageurs portant 1 000 € max<input data-set="tax.myTravellers" type="number" inputmode="numeric"></label>
+        <label>Franchise par voyageur (€)<input data-set="tax.myFranchise" type="number" inputmode="decimal"></label>
+        <label>Prévu pour les taxes au Crédit Agricole (€)<input data-set="tax.reserve" type="number" inputmode="decimal"></label>
+      </div>
     </div>
 
     <h2>Sauvegarde</h2>
@@ -176,11 +277,29 @@
   </section>
 </main>
 
+<footer id="foot">
+  <div class="calcbar" id="calcBar" title="Calculette : appuyez pour ouvrir le clavier">
+    <button class="dir" id="calcDir" type="button">AED → €</button>
+    <div class="screen">
+      <div class="expr" id="calcExpr"><bdi>0</bdi></div>
+      <div class="res" id="calcRes">Calculette libre : appuyez ici</div>
+    </div>
+  </div>
+  <div class="pad" id="pad" hidden>
+    <button data-k="C" class="op">C</button><button data-k="(">(</button><button data-k=")">)</button><button data-k="back" class="op">⌫</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="÷" class="op">÷</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="×" class="op">×</button>
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="−" class="op">−</button>
+    <button data-k="%" class="op">%</button><button data-k="0">0</button><button data-k=",">,</button><button data-k="+" class="op">+</button>
+    <button data-k="swap" class="op">⇄</button><button data-k="=" class="eq">=</button><button data-k="close" class="op">▾</button>
+  </div>
 <nav>
   <button data-tab="list" class="on">Liste</button>
   <button data-tab="conv">Convertir</button>
+  <button data-tab="ref">Repères</button>
   <button data-tab="set">Réglages</button>
 </nav>
+</footer>
 
 <script>
 "use strict";
@@ -189,7 +308,10 @@ const KEY = "soukDubai.v1";
 const DEFAULT_SETTINGS = {
   fx: 4.20,
   gold: { "24": 438.5, "22": 406, "21": 389.25, "18": 333.75 },
-  budget: { or: 15040, tenues: 3000, dubai: 19000 },
+  budget: { or: 15040, tenues: 3000, cash: 8000, card: 11000, cashReserve: 300 },
+  cardFeePct: 2,
+  tax: { frGold: 23, frCloth: 34.4, frTravellers: 2, frFranchise: 430,
+         myRate: 25, myGoldShare: 50, myCloth: 1000, myTravellers: 4, myFranchise: 1000, reserve: 5000 },
   mk: { great: 10, good: 14, nego: 20 }
 };
 
@@ -199,7 +321,7 @@ function seedItems(){
   const items = [];
   const add = (cat, name, who, low, high, extra) => items.push(Object.assign(
     { id: uid(), cat, name, who, low, high, carat: "22", price: "", weight: "", vatIncl: false, final: null }, extra || {}));
-  for (let i = 1; i <= 7; i++) add("or", "Parure " + i, "Mariée (dot)", null, null);
+  for (let i = 1; i <= 7; i++) add("or", "Parure " + i, "Mariée", null, null);
   for (let i = 1; i <= 6; i++) add("tenue", "Jalabiya de jour " + i, "Mariée", 200, 350);
   for (let i = 1; i <= 3; i++) add("tenue", "Robe de cérémonie " + i, "Mariée", 500, 1100);
   add("tenue", "Kandoura", "Père de la mariée", 180, 250);
@@ -219,8 +341,15 @@ function seedItems(){
   for (let i = 1; i <= 3; i++) add("parfum", "Parfum ou huile d'oud " + i, "Famille de la mariée", 50, 250);
   add("parfum", "Encens bakhoor + brûle-encens", "Famille de la mariée", 50, 150);
   add("parfum", "Coffret de dattes", "Famille de la mariée", 40, 120);
-  for (let i = 1; i <= 7; i++) add("autre", "Écrin " + i, "Parures", 0, 60);
+  for (let i = 1; i <= 7; i++) add("autre", "Écrin " + i, "Mariée", 0, 60);
   return items;
+}
+
+function mergeSettings(saved){
+  const d = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  const out = Object.assign(d, saved);
+  ["gold", "budget", "mk", "tax"].forEach(k => { out[k] = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS[k])), saved[k] || {}); });
+  return out;
 }
 
 function freshState(){ return { v: 1, settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), items: seedItems() }; }
@@ -231,7 +360,7 @@ function load(){
     if (raw) {
       const s = JSON.parse(raw);
       if (s && Array.isArray(s.items) && s.settings) {
-        s.settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), s.settings);
+        s.settings = mergeSettings(s.settings);
         return s;
       }
     }
@@ -253,6 +382,23 @@ function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "
 /* ---------- Verdicts ---------- */
 const LABEL = { great: "Très bonne affaire", good: "Bon prix", nego: "Négocie", high: "Trop cher" };
 
+/* Plan de négociation : 4 paliers croissants, de la première offre au prix maximum. */
+function makePlan(open, target, max, unit, announced){
+  const fx = num(S().fx);
+  let a = Math.min(open, target), t = Math.max(target, a), m = Math.max(max, t);
+  const step = r10(a + (t - a) / 2);
+  const show = n => unit === "aed" ? aed(n) + " (≈ " + eur(n / fx) + ")" : aed(n);
+  return {
+    steps: [
+      { label: "Première offre", amount: show(r10(a)), say: "My price " + Math.round(r10(a)) + ", cash in dirhams." },
+      { label: "Si refus, monte à", amount: show(step), say: "OK, " + Math.round(step) + ". Last price?" },
+      { label: "Objectif", amount: show(r10(t)), say: Math.round(r10(t)) + ", I take it now." },
+      { label: "Maximum, sinon pars", amount: show(r10(m)), say: "Maximum " + Math.round(r10(m)) + ". If no, thank you, I check other shops." }
+    ],
+    saving: announced - r10(t)
+  };
+}
+
 function goldVerdict(weight, carat, price, vatIncl){
   const w = num(weight), p = num(price), rate = num(S().gold[carat]), fx = num(S().fx);
   if (!(w > 0 && p > 0 && rate > 0)) return null;
@@ -260,48 +406,55 @@ function goldVerdict(weight, carat, price, vatIncl){
   const metal = w * rate;
   const mk = net / metal - 1;
   const t = S().mk;
+  const at = pctMk => metal * (1 + pctMk / 100);
   const lines = [
     "Métal : " + aed(metal) + " (" + w.toLocaleString("fr-FR") + " g × " + rate.toLocaleString("fr-FR") + " AED)",
-    "Façon : " + pct(mk) + ", soit " + aed((net - metal) / w) + " par gramme",
+    "Façon annoncée : " + pct(mk) + ", soit " + aed((net - metal) / w) + " par gramme",
     "Prix hors TVA : " + aed(net) + " ≈ " + eur(net / fx),
     "Avec TVA 5 % : " + aed(net * 1.05) + " (détaxe ≈ " + aed(Math.max(0, net * 0.05 * 0.85 - 4.8)) + " à l'aéroport)"
   ];
-  const target = metal * (1 + t.great / 100), ceiling = metal * (1 + t.good / 100);
-  let level;
   if (mk < 0) {
     return { level: "high", title: "Vérifie le poids et les carats", lines: ["Le prix est sous la valeur du métal : il y a une erreur quelque part."].concat(lines) };
-  } else if (mk <= t.great / 100) level = "great";
-  else if (mk <= t.good / 100) level = "good";
-  else if (mk <= t.nego / 100) {
-    level = "nego";
-    lines.unshift("Propose " + aed(target) + " (façon " + t.great + " %), accepte jusqu'à " + aed(ceiling) + " (" + t.good + " %)");
-  } else {
-    level = "high";
-    lines.unshift("Propose " + aed(target) + ", sinon va voir ailleurs");
   }
+  let level, plan = null;
+  const openPct = Math.max(t.great - 4, 3);
+  if (mk <= t.great / 100) {
+    level = "great";
+    lines.unshift("Déjà excellent. Tu peux tenter " + aed(r10(Math.max(metal, net * 0.97))) + " sans insister.");
+  } else if (mk <= t.good / 100) {
+    level = "good";
+    plan = makePlan(at(openPct), at(t.great), net, "aed", net);
+  } else {
+    level = mk <= t.nego / 100 ? "nego" : "high";
+    plan = makePlan(at(openPct), at(t.great), Math.min(net, at(t.good)), "aed", net);
+  }
+  if (plan) lines.unshift("Ne discute que la façon : le prix du gramme ne se négocie pas. Montre le calcul au vendeur.");
   lines.push(net / fx <= 1000
     ? "Moins de 1 000 € : peut voyager sans taxe vers Mayotte"
     : "Plus de 1 000 € : demande le prix de chaque pièce sur la facture");
-  return { level, title: LABEL[level], lines };
+  return { level, title: LABEL[level], lines, plan };
 }
 
 function refVerdict(item){
   const p = num(item.price), L = num(item.low), H = num(item.high), fx = num(S().fx);
   if (!(p > 0)) return null;
-  const lines = ["≈ " + eur(p / fx)];
+  const lines = ["Prix annoncé ≈ " + eur(p / fx)];
   if (!(H > 0)) return { level: "info", title: "Converti", lines };
   const low = L > 0 ? L : 0;
-  let level;
-  if (p <= low) level = "great";
-  else if (p <= H) level = "good";
-  else if (p <= H * 1.4) {
-    level = "nego";
-    lines.unshift("Propose " + aed(r10(Math.max(low, Math.min(p * 0.6, (low + H) / 2)))) + ", ne dépasse pas " + aed(H));
+  let level, plan = null;
+  if (p <= low) {
+    level = "great";
+    lines.unshift("Déjà sous le repère : achète. Tu peux tenter " + aed(r10(p * 0.9)) + " sans insister.");
+  } else if (p <= H) {
+    level = "good";
+    if (p >= 150) plan = makePlan(Math.max(low * 0.9, p * 0.7), Math.max(low, p * 0.85), p, "aed", p);
   } else {
-    level = "high";
-    lines.unshift("Propose " + aed(r10(Math.max(low, (low + H) / 2))) + ", sinon va voir ailleurs");
+    level = p <= H * 1.4 ? "nego" : "high";
+    plan = makePlan(Math.max(low * 0.9, Math.min(p * 0.5, (low + H) / 2 * 0.8)), (low + H) / 2, H, "aed", p);
+    if (level === "high") lines.unshift("Prix touriste : si le vendeur ne descend pas vers " + aed(H) + ", va voir ailleurs.");
   }
-  return { level, title: LABEL[level], lines };
+  if (plan) lines.push("Plusieurs pièces dans la même boutique ? Négocie le lot entier, pas pièce par pièce.");
+  return { level, title: LABEL[level], lines, plan };
 }
 
 function verdictFor(item){
@@ -310,7 +463,14 @@ function verdictFor(item){
 
 function verdictHTML(v){
   if (!v) return "";
-  return '<div class="v">' + esc(v.title) + "</div><ul>" + v.lines.map(l => "<li>" + esc(l) + "</li>").join("") + "</ul>";
+  let h = '<div class="v">' + esc(v.title) + "</div><ul>" + v.lines.map(l => "<li>" + esc(l) + "</li>").join("") + "</ul>";
+  if (v.plan) {
+    h += '<div class="plan"><div class="plan-t">Plan de négociation' +
+      (v.plan.saving > 0 ? " · économie visée ≈ " + esc(eur(v.plan.saving / num(S().fx))) : "") + "</div><ol>" +
+      v.plan.steps.map(s => "<li><b>" + esc(s.label) + " : " + esc(s.amount) + "</b><br><i>« " + esc(s.say) + " »</i></li>").join("") +
+      "</ol></div>";
+  }
+  return h;
 }
 
 /* ---------- Montants ---------- */
@@ -326,11 +486,159 @@ function renderSummary(){
   let or = 0, other = 0;
   state.items.forEach(i => { const e = itemFinalEur(i); if (i.cat === "or") or += e; else other += e; });
   const b = S().budget;
-  const restOr = num(b.or) - or, restOther = num(b.tenues) - other, restDubai = num(b.dubai) - or - other;
+  const restOr = num(b.or) - or, restOther = num(b.tenues) - other, restDubai = num(b.cash) + num(b.card) - or - other;
   const stat = (lbl, spent, rest) => '<div class="stat' + (rest < 0 ? " neg" : "") + '">' + lbl +
     "<b>" + eur(rest) + "</b>restant (" + eur(spent) + " dépensés)</div>";
   document.getElementById("summary").innerHTML =
-    stat("Or", or, restOr) + stat("Tenues et autres", other, restOther) + stat("Argent Dubaï", or + other, restDubai);
+    stat("Or", or, restOr) + stat("Tenues et autres", other, restOther) + stat("Argent Dubaï", or + other, restDubai) +
+    '<div class="wallet">' + walletHTML() + "</div>" +
+    '<div class="wallet">' + taxLineHTML() + "</div>";
+  renderTaxDetail();
+}
+
+/* ---------- Paiement : espèces ou carte ---------- */
+function payTotal(i){
+  // Somme réellement payée en boutique (AED). Pour l'or, la TVA de 5 % s'ajoute si le prix est hors TVA.
+  const p = num(i.price);
+  if (!(p > 0)) return 0;
+  return i.cat === "or" && !i.vatIncl ? p * 1.05 : p;
+}
+function walletUsed(excludeId){
+  let cash = 0, card = 0;
+  state.items.forEach(i => {
+    if (i.final == null || i.id === excludeId) return;
+    if (num(i.paidCash) >= 0 || num(i.paidCard) >= 0) {
+      cash += num(i.paidCash) || 0; card += num(i.paidCard) || 0;
+    } else {
+      const t = payTotal(i) || num(i.final) || 0;
+      if (i.cat === "or") card += t; else cash += t;
+    }
+  });
+  return { cash, card };
+}
+function walletLeft(excludeId){
+  const fx = num(S().fx), b = S().budget, u = walletUsed(excludeId);
+  return { cash: num(b.cash) * fx - u.cash, card: num(b.card) * fx - u.card };
+}
+function expectedOf(i){
+  const p = num(i.price), L = num(i.low), H = num(i.high);
+  if (p > 0) return p;
+  if (H > 0) return ((L > 0 ? L : 0) + H) / 2;
+  return 0;
+}
+function payAdvice(item){
+  const total = payTotal(item);
+  if (!(total > 0)) return null;
+  const fx = num(S().fx);
+  const left = walletLeft(item.id);
+  const reserve = num(S().budget.cashReserve) * fx +
+    state.items.filter(i => i.final == null && i.id !== item.id && i.cat !== "or").reduce((t, i) => t + expectedOf(i), 0);
+  let cash = 0, card = 0, why;
+  if (item.cat !== "or") {
+    cash = Math.min(total, Math.max(0, left.cash));
+    card = total - cash;
+    why = card > 0 ? "Plus assez d'espèces : complète par carte." : "En espèces : c'est ce qui fait baisser le prix dans les souks.";
+  } else {
+    const freeCash = Math.max(0, left.cash - reserve);
+    if (item.cardFee) {
+      cash = Math.min(total, freeCash);
+      card = total - cash;
+      why = cash > 0
+        ? "La boutique facture la carte : paie en espèces ce qui n'est pas réservé aux tenues restantes."
+        : "La boutique facture la carte, mais tes espèces sont réservées aux tenues : carte, ou cherche une boutique sans frais.";
+    } else {
+      card = Math.min(total, Math.max(0, left.card));
+      cash = Math.min(total - card, freeCash);
+      why = cash > 0 ? "Carte d'abord, le reste en espèces disponibles." : "Par carte Revolut, en AED : tes espèces restent pour les souks.";
+      if (card + cash < total) { cash = total - card; why = "Carte vide : complète en espèces, même celles prévues pour les tenues."; }
+    }
+  }
+  const lacking = cash > Math.max(0, left.cash) + 0.5 || card > Math.max(0, left.card) + 0.5;
+  const fee = item.cat === "or" && item.cardFee && card > 0 ? card * num(S().cardFeePct) / 100 : 0;
+  return { total, cash, card, why, lacking, fee, left };
+}
+function payHTML(a){
+  if (!a) return "";
+  const parts = [];
+  if (a.cash > 0.5) parts.push("Espèces : <b>" + esc(aed(a.cash)) + "</b>");
+  if (a.card > 0.5) parts.push("Carte : <b>" + esc(aed(a.card)) + "</b>");
+  return "<div>💳 Paiement conseillé (total " + esc(aed(a.total)) + ") : " + parts.join(" · ") + "</div>" +
+    "<div>" + esc(a.why) + "</div>" +
+    (a.fee > 0 ? '<div class="warn">Frais carte ≈ ' + esc(aed(a.fee)) + " : demande-les annulés.</div>" : "") +
+    (a.lacking ? '<div class="warn">Attention : il ne reste pas assez d\'argent pour ce paiement.</div>' : "");
+}
+function walletHTML(){
+  const fx = num(S().fx), l = walletLeft(null);
+  const cell = (lbl, v) => "<span>" + lbl + ' : <b class="' + (v < 0 ? "neg" : "") + '">' + esc(aed(v)) + "</b> (" + esc(eur(v / fx)) + ")</span>";
+  return cell("Espèces restantes", l.cash) + cell("Carte restante", l.card);
+}
+
+/* ---------- Noms en anglais et en arabe (arabe du Golfe, écrit comme il se prononce) ---------- */
+const LEX = [
+  { re: /ghutra|agal/i, en: "Headscarf and cord", ar: "ghoutra w agal" },
+  { re: /kofia/i, en: "Embroidered cap", ar: "tâguiya" },
+  { re: /^coiffe/i, en: "Headwear", ar: "ghoutra w agal, ou tâguiya" },
+  { re: /kandoura|dishdasha/i, en: "Kandura, men's robe", ar: "kandoura (ou dichdacha)" },
+  { re: /bisht/i, en: "Bisht, ceremonial cloak", ar: "bicht" },
+  { re: /jalabiya/i, en: "Jalabiya, loose dress", ar: "jalabiya" },
+  { re: /abaya/i, en: "Evening abaya", ar: "abaya" },
+  { re: /shayla|voile/i, en: "Shayla, long veil", ar: "chêla" },
+  { re: /caftan|robe/i, en: "Evening dress, kaftan", ar: "fostan sahra, qaftan" },
+  { re: /parure/i, en: "Gold jewellery set", ar: "tagm dhahab" },
+  { re: /collier/i, en: "Necklace", ar: "guilada" },
+  { re: /bracelet|jonc/i, en: "Bangles", ar: "banagri (ou swara)" },
+  { re: /boucle/i, en: "Earrings", ar: "halag" },
+  { re: /bague/i, en: "Ring", ar: "khatim" },
+  { re: /écrin|ecrin/i, en: "Jewellery box", ar: "sandoug" },
+  { re: /oud|attar|parfum/i, en: "Oud oil, attar", ar: "dehn el oud" },
+  { re: /bakhoor|encens/i, en: "Incense and burner", ar: "bakhour w mabkhara" },
+  { re: /datte/i, en: "Box of dates", ar: "sandoug tamr" }
+];
+function lexFor(name){ return LEX.find(x => x.re.test(name || "")); }
+function namesHTML(name){
+  const x = lexFor(name);
+  return x ? '<div class="names"><b>EN</b> ' + esc(x.en) + ' · <b>AR</b> ' + esc(x.ar) + "</div>" : "";
+}
+
+/* ---------- Taxes à l'arrivée (estimation sur les achats faits) ---------- */
+function taxEstimate(){
+  const fx = num(S().fx), t = S().tax;
+  let gold = 0, other = 0;
+  state.items.forEach(i => {
+    if (i.final == null) return;
+    const a = num(i.final); if (!(a > 0)) return;
+    if (i.cat === "or") gold += (i.vatIncl ? a / 1.05 : a) / fx;   // valeur hors TVA émiratie (remboursée)
+    else other += a / fx;
+  });
+  const frFr = num(t.frTravellers) * num(t.frFranchise);
+  const frTaxOther = Math.max(0, other - frFr) * num(t.frCloth) / 100;   // franchises mises sur les vêtements
+  const frTaxGold = gold * num(t.frGold) / 100;
+  const myBase = gold * num(t.myGoldShare) / 100 + Math.min(other, num(t.myCloth));
+  const myFr = num(t.myTravellers) * num(t.myFranchise);
+  const myTax = Math.max(0, myBase - myFr) * num(t.myRate) / 100;
+  const total = frTaxGold + frTaxOther + myTax;
+  return { gold, other, frFr, frTaxGold, frTaxOther, fr: frTaxGold + frTaxOther, myBase, myFr, myTax, total, reserve: num(t.reserve) };
+}
+function taxLineHTML(){
+  const e = taxEstimate();
+  const over = e.total > e.reserve;
+  return "<span>Taxes à l'arrivée (estim.) : France <b>" + esc(eur(e.fr)) + "</b> · Mayotte <b>" + esc(eur(e.myTax)) + "</b></span>" +
+    '<span>Total <b class="' + (over ? "neg" : "") + '">' + esc(eur(e.total)) + "</b> / " + esc(eur(e.reserve)) + " prévus</span>";
+}
+function renderTaxDetail(){
+  const e = taxEstimate(), t = S().tax, el = document.getElementById("taxDetail");
+  if (!el) return;
+  const row = (a, b) => "<tr><td>" + a + "</td><td>" + b + "</td></tr>";
+  el.innerHTML =
+    row("Or acheté (hors TVA)", esc(eur(e.gold))) +
+    row("Tenues, parfums, autres achetés", esc(eur(e.other))) +
+    row("France : or × " + esc(t.frGold) + " %", esc(eur(e.frTaxGold))) +
+    row("France : tenues après " + esc(eur(e.frFr)) + " de franchises × " + esc(t.frCloth) + " %", esc(eur(e.frTaxOther))) +
+    row("Mayotte : " + esc(t.myGoldShare) + " % de l'or + " + esc(eur(Math.min(e.other, num(t.myCloth)))) + " de tenues, moins " + esc(eur(e.myFr)) + " de franchises, × " + esc(t.myRate) + " %", esc(eur(e.myTax))) +
+    "<tr><td><b>Total estimé</b></td><td><b>" + esc(eur(e.total)) + "</b></td></tr>" +
+    row("Prévu au Crédit Agricole", esc(eur(e.reserve))) +
+    row(e.total > e.reserve ? '<b style="color:var(--high)">À ajouter (transférer depuis Revolut)</b>' : "Marge restante",
+        '<b style="color:' + (e.total > e.reserve ? "var(--high)" : "var(--great)") + '">' + esc(eur(Math.abs(e.reserve - e.total))) + "</b>");
 }
 
 /* ---------- Liste ---------- */
@@ -347,17 +655,22 @@ function cardHTML(i){
       "</select></label>"
     : "";
   const vat = i.cat === "or"
-    ? '<label class="chk"><input type="checkbox" data-id="' + i.id + '" data-f="vatIncl"' + (i.vatIncl ? " checked" : "") + "> Prix TVA comprise</label>"
+    ? '<label class="chk"><input type="checkbox" data-id="' + i.id + '" data-f="vatIncl"' + (i.vatIncl ? " checked" : "") + "> Prix TVA comprise</label>" +
+      '<label class="chk"><input type="checkbox" data-id="' + i.id + '" data-f="cardFee"' + (i.cardFee ? " checked" : "") + "> Cette boutique facture le paiement par carte</label>"
     : "";
   const v = verdictFor(i);
   return '<div class="card' + (bought ? " bought" : "") + '" id="c-' + i.id + '">' +
-    '<div class="row"><div class="title">' + esc(i.name) + '<div class="who">' + esc(i.who) + "</div></div>" +
+    '<div class="row"><div class="title">' + esc(i.name) + namesHTML(i.name) + '<div class="who">' + esc(i.who) + "</div></div>" +
       (bought ? '<span class="pill done">Acheté ' + aed(num(i.final)) + " ≈ " + eur(itemFinalEur(i)) + "</span>" : '<span class="pill">À acheter</span>') +
     "</div>" + ref +
     '<div class="' + (i.cat === "or" ? "grid3" : "grid2") + '" style="margin-top:6px">' + goldFields +
       '<label>' + (i.cat === "or" ? "Prix (AED)" : "Prix annoncé (AED)") + '<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="price" value="' + esc(i.price) + '"></label>' +
     "</div>" + vat +
     '<div class="verdict ' + (v ? v.level : "") + '" id="v-' + i.id + '">' + verdictHTML(v) + "</div>" +
+    (bought
+      ? (num(i.paidCash) > 0 || num(i.paidCard) > 0
+          ? '<div class="pay">Payé : espèces ' + esc(aed(num(i.paidCash) || 0)) + " · carte " + esc(aed(num(i.paidCard) || 0)) + "</div>" : "")
+      : '<div class="pay" id="p-' + i.id + '"' + (payAdvice(i) ? "" : " hidden") + ">" + payHTML(payAdvice(i)) + "</div>") +
     '<div class="toolbar" style="margin-top:8px">' +
       (bought
         ? '<button class="btn ghost" data-act="unbuy" data-id="' + i.id + '">Annuler l\'achat</button>'
@@ -371,24 +684,64 @@ function cardHTML(i){
           '<label>Repère bas (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="low" value="' + esc(i.low) + '"></label>' +
           '<label>Repère haut (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="high" value="' + esc(i.high) + '"></label>') +
         '<label>Prix final payé (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="final" value="' + esc(i.final == null ? "" : i.final) + '"></label>' +
+        (bought
+          ? '<label>Dont espèces (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="paidCash" value="' + esc(i.paidCash == null ? "" : i.paidCash) + '"></label>' +
+            '<label>Dont carte (AED)<input type="number" inputmode="decimal" data-id="' + i.id + '" data-f="paidCard" value="' + esc(i.paidCard == null ? "" : i.paidCard) + '"></label>'
+          : "") +
       "</div>" +
       '<p><button class="btn danger" data-act="del" data-id="' + i.id + '">Supprimer cet article</button></p>' +
     "</details></div>";
 }
 
+const closedGroups = new Set();
+
+function countLine(arr){
+  const done = arr.filter(i => i.final != null).length;
+  const spent = arr.reduce((t, i) => t + itemFinalEur(i), 0);
+  return done + "/" + arr.length + " achetés" + (spent > 0 ? " · " + eur(spent) : "");
+}
+
+function orderedWhos(items){
+  const seen = [];
+  items.forEach(i => { const w = i.who || "Sans personne"; if (!seen.includes(w)) seen.push(w); });
+  return seen;
+}
+
 function renderList(){
   const cat = document.getElementById("filterCat").value;
   const hide = document.getElementById("hideBought").checked;
+  const mode = document.getElementById("groupBy").value;
+  S().view = { groupBy: mode };
+  const base = state.items.filter(i => cat === "all" || i.cat === cat);
+  const visible = i => !(hide && i.final != null);
+  const cats = ["or", "tenue", "parfum", "autre"];
+  const group = (key, label, all, inner) => {
+    if (!all.some(visible)) return "";
+    return '<details class="grp" data-key="' + esc(key) + '"' + (closedGroups.has(key) ? "" : " open") + ">" +
+      '<summary><span class="lbl">' + esc(label) + '</span><span class="meta">' + countLine(all) + "</span></summary>" +
+      inner + "</details>";
+  };
+  const sub = (label, all) => {
+    const shown = all.filter(visible);
+    if (!shown.length) return "";
+    return '<div class="sub">' + esc(label) + "<span>" + countLine(all) + "</span></div>" + shown.map(cardHTML).join("");
+  };
   let html = "";
-  ["or", "tenue", "parfum", "autre"].forEach(c => {
-    if (cat !== "all" && cat !== c) return;
-    const its = state.items.filter(i => i.cat === c && !(hide && i.final != null));
-    if (!its.length) return;
-    const done = state.items.filter(i => i.cat === c && i.final != null).length;
-    const total = state.items.filter(i => i.cat === c).length;
-    html += "<h2>" + CAT_TITLE[c] + " (" + done + "/" + total + ")</h2>" + its.map(cardHTML).join("");
-  });
+  if (mode === "who") {
+    orderedWhos(base).forEach(w => {
+      const mine = base.filter(i => (i.who || "Sans personne") === w);
+      html += group("who:" + w, w, mine,
+        cats.map(c => sub(CAT_TITLE[c], mine.filter(i => i.cat === c))).join(""));
+    });
+  } else {
+    cats.forEach(c => {
+      const ofCat = base.filter(i => i.cat === c);
+      html += group("cat:" + c, CAT_TITLE[c], ofCat,
+        orderedWhos(ofCat).map(w => sub(w, ofCat.filter(i => (i.who || "Sans personne") === w))).join(""));
+    });
+  }
   document.getElementById("list").innerHTML = html || '<p class="note">Rien à afficher.</p>';
+  save();
 }
 
 function refreshCard(id){
@@ -396,6 +749,16 @@ function refreshCard(id){
   if (!i) return;
   const el = document.getElementById("v-" + id);
   if (el) { const v = verdictFor(i); el.className = "verdict " + (v ? v.level : ""); el.innerHTML = verdictHTML(v); }
+  refreshPay();
+}
+
+function refreshPay(){
+  state.items.forEach(x => {
+    const el = document.getElementById("p-" + x.id);
+    if (!el) return;
+    const a = payAdvice(x);
+    el.hidden = !a; el.innerHTML = payHTML(a);
+  });
 }
 
 const list = document.getElementById("list");
@@ -410,7 +773,7 @@ list.addEventListener("input", e => {
   save(); refreshCard(id); renderSummary();
 });
 list.addEventListener("change", e => {
-  if (e.target.dataset.f === "final" || e.target.dataset.f === "name" || e.target.dataset.f === "who") renderList();
+  if (["final", "name", "who", "paidCash", "paidCard", "cardFee"].includes(e.target.dataset.f)) renderList();
 });
 list.addEventListener("click", e => {
   const b = e.target.closest("button[data-act]");
@@ -419,30 +782,133 @@ list.addEventListener("click", e => {
   if (!i) return;
   if (b.dataset.act === "buy") {
     if (!(num(i.price) > 0)) { alert("Entre d'abord le prix payé."); return; }
+    const a = payAdvice(i);
     i.final = i.price;
-  } else if (b.dataset.act === "unbuy") i.final = null;
+    i.paidCash = a ? Math.round(a.cash) : 0;
+    i.paidCard = a ? Math.round(a.card) : 0;
+  } else if (b.dataset.act === "unbuy") { i.final = null; i.paidCash = null; i.paidCard = null; }
   else if (b.dataset.act === "del") {
     if (!confirm("Supprimer « " + i.name + " » ?")) return;
     state.items = state.items.filter(x => x.id !== i.id);
   }
   save(); renderList(); renderSummary();
 });
+list.addEventListener("toggle", e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains("grp")) return;
+  if (d.open) closedGroups.delete(d.dataset.key); else closedGroups.add(d.dataset.key);
+}, true);
+document.getElementById("groupBy").addEventListener("change", renderList);
 document.getElementById("filterCat").addEventListener("change", renderList);
 document.getElementById("hideBought").addEventListener("change", renderList);
 
-document.getElementById("addBtn").addEventListener("click", () => {
-  const name = document.getElementById("newName").value.trim();
+/* ---------- Ajout d'article : ensembles complets ou pièces ---------- */
+const PIECES = {
+  tenue: [
+    { key: "kandoura", name: "Kandoura", low: 180, high: 250 },
+    { key: "bisht", name: "Bisht", low: 400, high: 700 },
+    { key: "coiffe", name: "Coiffe (ghutra + agal)", low: 50, high: 120 },
+    { key: "kofia", name: "Kofia", low: 30, high: 100 },
+    { key: "jalabiya", name: "Jalabiya de jour", low: 200, high: 350 },
+    { key: "robe", name: "Robe de cérémonie", low: 500, high: 1100 },
+    { key: "honneur", name: "Robe d'honneur", low: 500, high: 1100 },
+    { key: "abaya", name: "Abaya de soirée", low: 300, high: 800 },
+    { key: "shayla", name: "Shayla (voile)", low: 50, high: 150 }
+  ],
+  or: [
+    { key: "collier", name: "Collier" }, { key: "joncs", name: "Bracelets (joncs)" },
+    { key: "boucles", name: "Boucles d'oreilles" }, { key: "bague", name: "Bague" }
+  ],
+  parfum: [
+    { key: "oud", name: "Huile d'oud (attar)", low: 50, high: 250 },
+    { key: "bakhoor", name: "Encens bakhoor + brûle-encens", low: 50, high: 150 },
+    { key: "dattes", name: "Coffret de dattes", low: 40, high: 120 }
+  ],
+  autre: [ { key: "ecrin", name: "Écrin", low: 0, high: 60 } ]
+};
+const SETS = {
+  tenue: [
+    { key: "homme-ceremonie", name: "Ensemble homme de cérémonie", parts: ["kandoura", "bisht", "coiffe"] },
+    { key: "homme-simple", name: "Ensemble homme simple", parts: ["kandoura", "coiffe"] },
+    { key: "femme-ceremonie", name: "Ensemble femme de cérémonie", parts: ["robe", "shayla"] },
+    { key: "femme-honneur", name: "Ensemble femme d'honneur", parts: ["honneur", "abaya", "shayla"] },
+    { key: "femme-jour", name: "Ensemble femme de jour", parts: ["jalabiya", "shayla"] }
+  ],
+  or: [ { key: "parure", name: "Parure complète", parts: ["collier", "joncs", "boucles", "bague"] } ],
+  parfum: [ { key: "coffret-cadeau", name: "Coffret cadeau (oud + bakhoor + dattes)", parts: ["oud", "bakhoor", "dattes"] } ],
+  autre: []
+};
+const nf = id => document.getElementById(id);
+function piece(cat, key){ return PIECES[cat].find(p => p.key === key); }
+function currentChoice(){
+  const cat = nf("newCat").value, v = nf("newType").value;
+  if (v.startsWith("set:")) return { cat, set: SETS[cat].find(x => x.key === v.slice(4)) };
+  if (v.startsWith("pc:")) return { cat, pc: piece(cat, v.slice(3)) };
+  return { cat };
+}
+function fillTypes(){
+  const cat = nf("newCat").value;
+  let h = "";
+  if (SETS[cat].length) h += '<optgroup label="Ensembles complets">' + SETS[cat].map(x => '<option value="set:' + x.key + '">' + esc(x.name) + "</option>").join("") + "</optgroup>";
+  h += '<optgroup label="Pièce précise">' + PIECES[cat].map(x => '<option value="pc:' + x.key + '">' + esc(x.name) + "</option>").join("") + "</optgroup>";
+  h += '<option value="free">Autre (libre)</option>';
+  nf("newType").innerHTML = h;
+  nf("newType").value = PIECES[cat].length ? "pc:" + PIECES[cat][0].key : "free";
+  applyType();
+}
+function applyType(){
+  const c = currentChoice(), isOr = c.cat === "or";
+  nf("newCaratBox").hidden = !isOr;
+  nf("newLowBox").hidden = isOr; nf("newHighBox").hidden = isOr;
+  nf("newSetBox").hidden = !c.set;
+  if (c.set) {
+    nf("newSplit").checked = true;
+    const parts = c.set.parts.map(k => piece(c.cat, k));
+    nf("newName").value = c.set.name;
+    const lo = parts.reduce((t, p) => t + (p.low || 0), 0), hi = parts.reduce((t, p) => t + (p.high || 0), 0);
+    nf("newLow").value = isOr ? "" : lo; nf("newHigh").value = isOr ? "" : hi;
+    updatePreview();
+  } else if (c.pc) {
+    nf("newName").value = c.pc.name;
+    nf("newLow").value = c.pc.low == null ? "" : c.pc.low; nf("newHigh").value = c.pc.high == null ? "" : c.pc.high;
+  } else {
+    nf("newName").value = ""; nf("newLow").value = ""; nf("newHigh").value = "";
+  }
+}
+function updatePreview(){
+  const c = currentChoice();
+  if (!c.set) return;
+  const parts = c.set.parts.map(k => piece(c.cat, k));
+  nf("newPreview").textContent = nf("newSplit").checked
+    ? "Va ajouter " + parts.length + " lignes : " + parts.map(p => p.name + (p.high ? " (" + p.low + " à " + p.high + " AED)" : "")).join(", ") + "."
+    : "Va ajouter 1 ligne « " + nf("newName").value + " »" + (c.cat === "or" ? "." : ", repère " + nf("newLow").value + " à " + nf("newHigh").value + " AED (somme des pièces).");
+}
+nf("newCat").addEventListener("change", fillTypes);
+nf("newType").addEventListener("change", applyType);
+nf("newSplit").addEventListener("change", updatePreview);
+nf("newName").addEventListener("input", updatePreview);
+
+function newItem(cat, name, who, low, high){
+  return { id: uid(), cat, name, who, low: low == null ? "" : low, high: high == null ? "" : high,
+    carat: nf("newCarat").value, price: "", weight: "", vatIncl: false, final: null };
+}
+nf("addBtn").addEventListener("click", () => {
+  const c = currentChoice();
+  const name = nf("newName").value.trim(), who = nf("newWho").value.trim();
   if (!name) { alert("Donne un nom à l'article."); return; }
-  const cat = document.getElementById("newCat").value;
-  state.items.push({
-    id: uid(), cat, name,
-    who: document.getElementById("newWho").value.trim(),
-    low: document.getElementById("newLow").value, high: document.getElementById("newHigh").value,
-    carat: document.getElementById("newCarat").value, price: "", weight: "", vatIncl: false, final: null
-  });
-  ["newName", "newWho", "newLow", "newHigh"].forEach(id => document.getElementById(id).value = "");
+  let added;
+  if (c.set && nf("newSplit").checked) {
+    added = c.set.parts.map(k => { const p = piece(c.cat, k); return newItem(c.cat, p.name, who, p.low, p.high); });
+  } else {
+    added = [newItem(c.cat, name, who, c.cat === "or" ? null : nf("newLow").value, c.cat === "or" ? null : nf("newHigh").value)];
+  }
+  state.items.push(...added);
+  nf("newWho").value = "";
   save(); renderList(); renderSummary();
+  const last = document.getElementById("c-" + added[0].id);
+  if (last) last.scrollIntoView({ behavior: "smooth", block: "center" });
 });
+fillTypes();
 
 /* ---------- Convertisseur ---------- */
 const cAed = document.getElementById("cAed"), cEur = document.getElementById("cEur");
@@ -477,7 +943,7 @@ document.getElementById("tab-set").addEventListener("input", e => {
   const v = num(e.target.value);
   if (!(v >= 0)) return;
   setPath(S(), p, v);
-  save(); renderSummary(); renderConv();
+  save(); renderSummary(); renderConv(); renderCalc(); refreshPay();
 });
 document.getElementById("tab-set").addEventListener("change", e => { if (e.target.dataset.set) renderList(); });
 
@@ -498,7 +964,7 @@ document.getElementById("importFile").addEventListener("change", e => {
       const s = JSON.parse(r.result);
       if (!s || !Array.isArray(s.items) || !s.settings) throw new Error("format");
       if (!confirm("Remplacer la liste actuelle par celle du fichier ?")) return;
-      s.settings = Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)), s.settings);
+      s.settings = mergeSettings(s.settings);
       state = s; save(); renderAll();
     } catch (err) { alert("Ce fichier n'est pas une sauvegarde valide."); }
   };
@@ -518,7 +984,227 @@ document.querySelectorAll("nav button").forEach(b => b.addEventListener("click",
   window.scrollTo(0, 0);
 }));
 
-function renderAll(){ renderSummary(); renderList(); renderConv(); renderSettings(); }
+/* ---------- Calculette libre ---------- */
+// Évalue une expression simple (+ − × ÷, parenthèses, %), sans eval().
+function calcEval(src){
+  const t = src.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/,/g, ".").replace(/\s+/g, "");
+  let i = 0;
+  const peek = () => t[i];
+  function factor(){
+    if (peek() === "-") { i++; const f = factor(); return { v: -f.v, pct: f.pct }; }
+    if (peek() === "(") {
+      i++; const v = expr();
+      if (peek() !== ")") throw new Error("paren"); i++;
+      return { v, pct: false };
+    }
+    const m = /^\d+\.?\d*|^\.\d+/.exec(t.slice(i));
+    if (!m) throw new Error("num");
+    i += m[0].length;
+    let v = parseFloat(m[0]), pct = false;
+    if (peek() === "%") { i++; v = v / 100; pct = true; }
+    return { v, pct };
+  }
+  function term(){
+    let f = factor(), v = f.v, onlyPct = f.pct;
+    while (peek() === "*" || peek() === "/") {
+      const op = t[i++]; const g = factor(); onlyPct = false;
+      if (op === "*") v *= g.v; else { if (g.v === 0) throw new Error("div0"); v /= g.v; }
+    }
+    return { v, pct: onlyPct };
+  }
+  function expr(){
+    let acc = term().v;
+    while (peek() === "+" || peek() === "-") {
+      const op = t[i++]; const r = term();
+      const delta = r.pct ? acc * r.v : r.v;   // 1200 - 15 % = 1020
+      acc = op === "+" ? acc + delta : acc - delta;
+    }
+    return acc;
+  }
+  if (!t) return NaN;
+  const v = expr();
+  if (i !== t.length) throw new Error("rest");
+  return v;
+}
+
+const calc = { expr: "", dir: "aed" };
+const padEl = document.getElementById("pad");
+function fmt2(n){ return n.toLocaleString("fr-FR", { maximumFractionDigits: 2 }); }
+function renderCalc(){
+  document.getElementById("calcDir").textContent = calc.dir === "aed" ? "AED → €" : "€ → AED";
+  document.getElementById("calcExpr").innerHTML = "<bdi>" + esc(calc.expr || "0") + "</bdi>";
+  const res = document.getElementById("calcRes");
+  if (!calc.expr) { res.textContent = padEl.hidden ? "Calculette libre : appuyez ici" : "Tapez un montant ou un calcul"; return; }
+  let v;
+  try { v = calcEval(calc.expr); } catch (e) { v = NaN; }
+  if (!isFinite(v)) { res.textContent = "…"; return; }
+  const fx = num(S().fx);
+  res.innerHTML = calc.dir === "aed"
+    ? "= " + esc(fmt2(v)) + " AED ≈ <b>" + esc(fmt2(v / fx)) + " €</b>"
+    : "= " + esc(fmt2(v)) + " € ≈ <b>" + esc(fmt2(v * fx)) + " AED</b>";
+}
+function fitBody(){ document.body.style.paddingBottom = (document.getElementById("foot").offsetHeight + 16) + "px"; }
+function togglePad(open){
+  padEl.hidden = open === undefined ? !padEl.hidden : !open;
+  renderCalc(); fitBody();
+}
+function press(k){
+  const ops = "+−×÷";
+  if (k === "C") calc.expr = "";
+  else if (k === "back") calc.expr = calc.expr.slice(0, -1);
+  else if (k === "close") { togglePad(false); return; }
+  else if (k === "swap") calc.dir = calc.dir === "aed" ? "eur" : "aed";
+  else if (k === "=") {
+    try { const v = calcEval(calc.expr); if (isFinite(v)) calc.expr = String(Math.round(v * 100) / 100).replace(".", ","); } catch (e) {}
+  } else if (ops.includes(k) && ops.includes(calc.expr.slice(-1))) calc.expr = calc.expr.slice(0, -1) + k;
+  else calc.expr += k;
+  renderCalc();
+}
+document.getElementById("calcBar").addEventListener("click", e => {
+  if (e.target.closest("#calcDir")) { press("swap"); return; }
+  togglePad();
+});
+padEl.addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) press(b.dataset.k); });
+document.addEventListener("keydown", e => {
+  if (padEl.hidden || e.target.matches("input,select,textarea")) return;
+  const map = { "*": "×", "/": "÷", "-": "−", ".": ",", "Enter": "=", "Backspace": "back", "Escape": "close", "Delete": "C" };
+  const k = map[e.key] || e.key;
+  if (/^[0-9]$/.test(k) || "+−×÷(),%".includes(k) || ["=", "back", "close", "C"].includes(k)) { e.preventDefault(); press(k); }
+});
+window.addEventListener("resize", fitBody);
+
+/* ---------- Repères visuels (dessins originaux) ---------- */
+const COL = { white: "#f7f4ee", line: "#8a8070", gold: "#c9a227", dark: "#2a2520", skin: "#c99a74",
+  emerald: "#1f7a5a", bordeaux: "#7a1f35", night: "#22305e", rose: "#d98aa0", champagne: "#e6d3a3", red: "#b3262e" };
+const svgW = (vb, inner) => '<svg class="illu" viewBox="' + vb + '" xmlns="http://www.w3.org/2000/svg">' + inner + "</svg>";
+const P = (d, fill, extra) => '<path d="' + d + '" fill="' + fill + '" stroke="' + COL.line + '" stroke-width="1.2" stroke-linejoin="round" ' + (extra || "") + "/>";
+const L = (d, color, w) => '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+
+// Silhouettes (viewBox 0 0 120 160)
+const head = () => '<rect x="56" y="28" width="8" height="8" fill="' + COL.skin + '"/><circle cx="60" cy="22" r="10" fill="' + COL.skin + '"/>';
+const hands = () => '<circle cx="31" cy="92" r="3.5" fill="' + COL.skin + '"/><circle cx="89" cy="92" r="3.5" fill="' + COL.skin + '"/>';
+const kandoura = c => P("M52 34 L40 40 L28 88 L36 90 L45 58 L42 152 L78 152 L75 58 L84 90 L92 88 L80 40 L68 34 Z", c || COL.white) +
+  L("M60 35 L60 62", COL.line, 1.2) + '<ellipse cx="60" cy="66" rx="2" ry="4" fill="' + COL.line + '"/>';
+const bisht = (c, trim) => P("M54 35 L38 41 L22 98 L37 100 L41 70 L40 146 L53 146 L55 40 Z", c) +
+  P("M66 35 L82 41 L98 98 L83 100 L79 70 L80 146 L67 146 L65 40 Z", c) +
+  L("M55 38 L53 146", trim, 3) + L("M65 38 L67 146", trim, 3) + L("M54 36 L40 42", trim, 3) + L("M66 36 L80 42", trim, 3);
+const ghutraBack = () => P("M47 18 L36 50 L52 42 L60 34 L68 42 L84 50 L73 18 Z", "#ffffff");
+const ghutraTop = () => P("M48 24 Q48 7 60 7 Q72 7 72 24 L69 24 Q69 13 60 13 Q51 13 51 24 Z", "#ffffff") +
+  '<ellipse cx="60" cy="11" rx="12.5" ry="2.6" fill="none" stroke="' + COL.dark + '" stroke-width="2.4"/>' +
+  '<ellipse cx="60" cy="15" rx="12.5" ry="2.6" fill="none" stroke="' + COL.dark + '" stroke-width="2.4"/>';
+const kofia = () => '<rect x="49" y="6" width="22" height="11" rx="2" fill="' + COL.white + '" stroke="' + COL.line + '"/>' +
+  L("M51 10 L69 10 M51 13 L69 13", COL.gold, 1.2) + L("M53 7 L53 16 M58 7 L58 16 M62 7 L62 16 M67 7 L67 16", COL.gold, 0.8);
+const shaylaBack = c => P("M47 16 L40 60 L54 50 L60 36 L66 50 L80 60 L73 16 Z", c);
+const shaylaTop = c => P("M48 26 Q47 8 60 8 Q73 8 72 26 L69 26 Q69 13 60 13 Q51 13 51 26 Z", c);
+const jalabiya = (c, acc) => P("M50 34 L36 42 L16 94 L33 98 L44 62 L32 152 L88 152 L76 62 L87 98 L104 94 L84 42 L70 34 Z", c) +
+  P("M52 35 L60 60 L68 35 Z", acc) + L("M20 92 L33 96 M87 96 L100 92", acc, 2.5) + L("M36 146 L84 146", acc, 2.5);
+const caftan = (c, acc) => P("M51 34 L40 40 L26 92 L35 94 L46 60 L48 74 L30 152 L90 152 L72 74 L74 60 L85 94 L94 92 L80 40 L69 34 Z", c) +
+  '<rect x="46" y="70" width="28" height="6" rx="2" fill="' + acc + '"/>' + L("M60 36 L60 70 M60 76 L60 150", acc, 2) +
+  L("M54 40 L60 52 L66 40", acc, 2) + L("M33 148 L87 148", acc, 2.5);
+const abaya = (c, acc) => P("M54 35 L38 41 L20 96 L35 99 L42 66 L36 152 L52 152 L55 40 Z", c) +
+  P("M66 35 L82 41 L100 96 L85 99 L78 66 L84 152 L68 152 L65 40 Z", c) +
+  L("M55 38 L52 152 M65 38 L68 152", acc, 2.5) + L("M21 94 L35 97 M85 97 L99 94", acc, 2.5);
+const neckJewel = () => L("M50 38 Q60 50 70 38", COL.gold, 2.5) + '<circle cx="60" cy="47" r="3" fill="' + COL.gold + '"/>';
+const fig = parts => svgW("0 0 120 160", parts.join(""));
+
+// Objets (viewBox 0 0 120 120)
+const necklace = () => L("M25 25 Q60 85 95 25", COL.gold, 3) + L("M32 34 Q60 95 88 34", COL.gold, 2.5) +
+  [40, 50, 60, 70, 80].map((x, k) => '<path d="M' + x + ' ' + [52, 62, 66, 62, 52][k] + ' l-5 8 l5 9 l5 -9 Z" fill="' + COL.gold + '" stroke="#8a6d10"/>').join("");
+const bangles = () => [0, 1, 2, 3].map(k => '<ellipse cx="60" cy="' + (40 + k * 12) + '" rx="34" ry="11" fill="none" stroke="' + COL.gold + '" stroke-width="5"/>').join("");
+const earrings = () => [38, 82].map(x => L("M" + x + " 22 L" + x + " 34", COL.gold, 2) +
+  '<circle cx="' + x + '" cy="40" r="6" fill="' + COL.gold + '"/><path d="M' + (x - 9) + ' 52 Q' + x + ' 92 ' + (x + 9) + ' 52 Z" fill="' + COL.gold + '" stroke="#8a6d10"/>').join("");
+const ring = () => '<ellipse cx="60" cy="72" rx="26" ry="22" fill="none" stroke="' + COL.gold + '" stroke-width="7"/>' +
+  '<path d="M48 48 L60 32 L72 48 L60 56 Z" fill="' + COL.red + '" stroke="#8a6d10"/>';
+const parure = () => svgW("0 0 120 120",
+  '<g transform="translate(18 0) scale(.7)">' + necklace() + "</g>" +
+  '<g transform="translate(-4 62) scale(.45)">' + bangles() + "</g>" +
+  '<g transform="translate(58 66) scale(.45)">' + earrings() + "</g>" +
+  '<g transform="translate(84 76) scale(.3)">' + ring() + "</g>");
+const ecrin = () => svgW("0 0 120 120", P("M18 52 L102 52 L102 98 L18 98 Z", COL.bordeaux) + P("M18 52 L28 16 L92 16 L102 52 Z", "#5e1628") +
+  '<rect x="26" y="58" width="68" height="34" rx="3" fill="#8c2a45"/>' + L("M38 64 Q60 90 82 64", COL.gold, 2.5));
+const oud = () => svgW("0 0 120 120", '<rect x="52" y="14" width="16" height="12" rx="2" fill="' + COL.gold + '"/>' +
+  '<rect x="56" y="26" width="8" height="10" fill="' + COL.gold + '"/>' + P("M42 36 L78 36 L92 66 L78 104 L42 104 L28 66 Z", "#d9eef0") +
+  L("M42 36 L60 66 L78 36 M28 66 L92 66 M42 104 L60 66 L78 104", "#9cc", 1) + '<path d="M40 80 L80 80 L76 100 L44 100 Z" fill="#9a6b2f" opacity=".55"/>');
+const bakhoor = () => svgW("0 0 120 120", P("M30 104 L90 104 L80 92 L40 92 Z", COL.gold) + P("M46 92 L74 92 L70 70 L50 70 Z", COL.gold) +
+  P("M36 70 L84 70 L78 52 L42 52 Z", "#b8892a") + '<rect x="50" y="46" width="20" height="6" fill="#4a3320"/>' +
+  L("M56 42 Q50 32 58 24 Q64 16 58 8 M66 42 Q72 32 64 24", "#9a9a9a", 2));
+const dates = () => svgW("0 0 120 120", P("M14 46 L106 46 L98 100 L22 100 Z", COL.gold) +
+  [30, 46, 62, 78, 94].map((x, k) => '<ellipse cx="' + x + '" cy="' + (58 + (k % 2) * 6) + '" rx="8" ry="12" fill="#5a2e14" stroke="#3a1c0c"/>').join("") +
+  '<rect x="14" y="40" width="92" height="8" rx="2" fill="#8a6d10"/>');
+
+const REF_SETS = [
+  { name: "Le marié", who: "Marié", en: "The groom", ar: "el maaris", svg: fig([ghutraBack(), kandoura(), bisht(COL.dark, COL.gold), head(), ghutraTop(), hands()]),
+    desc: "Kandoura blanche, bisht brodé de fil d'or porté ouvert par-dessus, ghutra blanche tenue par l'agal noir.",
+    check: ["Le bisht le plus travaillé de tous : galons dorés larges sur les épaules et le devant", "Kandoura à la bonne longueur (jusqu'aux chevilles)"],
+    q: "groom emirati kandoura bisht gold" },
+  { name: "Le père de la mariée", who: "Père de la mariée", en: "Father of the bride", ar: "abou el arous", svg: fig([ghutraBack(), kandoura(), bisht("#5b4636", COL.gold), head(), ghutraTop(), hands()]),
+    desc: "Même ensemble que le marié, avec un bisht plus sobre (marron, beige ou noir) pour ne pas lui voler la vedette.",
+    check: ["Galons dorés plus fins que ceux du marié"], q: "bisht brown gold trim kandoura" },
+  { name: "Les 4 frères du marié", who: "Frères du marié", en: "Groom's brothers", ar: "ikhwan el maaris", svg: fig([head(), kandoura(), kofia(), hands()]),
+    desc: "Kandoura et coiffe assorties entre les quatre frères : ghutra et agal, ou kofia brodée.",
+    check: ["Même tissu et même teinte pour les 4 kandouras", "Négocier les 4 ensemble, dans la même boutique"], q: "kandoura emirati men white" },
+  { name: "La mariée : tenue de cérémonie", who: "Mariée", en: "Bride's ceremony dress", ar: "fostan el arous", svg: fig([shaylaBack(COL.champagne), caftan(COL.champagne, COL.gold), head(), shaylaTop(COL.champagne), neckJewel(), hands()]),
+    desc: "Caftan ou robe longue perlée, ceinture bijou, voile (shayla) assorti, portés avec une parure en or.",
+    check: ["Perles et cristaux bien cousus (tirer doucement)", "Ceinture amovible pour ajuster la taille"], q: "caftan dubai mariage perlé ceinture" },
+  { name: "La mariée : jalabiya de jour", who: "Mariée", en: "Bride's day jalabiya", ar: "jalabiya lel arous", svg: fig([shaylaBack(COL.emerald), jalabiya(COL.emerald, COL.gold), head(), shaylaTop(COL.emerald), hands()]),
+    desc: "Robe longue et ample, tissu léger, manches larges, broderie sur le buste. Pour les journées et les réceptions.",
+    check: ["Tissu fluide et confortable", "Broderie régulière sur le buste et les poignets"], q: "jalabiya brodée femme dubai" },
+  { name: "Les mères : tenue d'honneur", who: "Mère de la mariée, mère du marié", en: "Mothers' formal gown", ar: "fostan lel oumm", svg: fig([shaylaBack(COL.dark), caftan(COL.bordeaux, COL.gold), abaya(COL.dark, COL.gold), head(), shaylaTop(COL.dark), hands()]),
+    desc: "Coupe couvrante et majestueuse, tissu noble (velours léger, brocart), tons profonds (bordeaux, nuit, vert), souvent avec une abaya de soirée ouverte par-dessus.",
+    check: ["Broderie plus dense que celle des sœurs", "Choisir le plus beau modèle pour la mère de la mariée"], q: "abaya soirée brodée velours dubai" },
+  { name: "Les 2 sœurs du marié", who: "Sœurs du marié", en: "Groom's sisters' dresses", ar: "fasatin lel khawat", svg: fig([shaylaBack(COL.rose), caftan(COL.rose, COL.gold), head(), shaylaTop(COL.rose), hands()]),
+    desc: "Robe de cérémonie moderne, couleurs vives (rose poudré, émeraude, bleu roi, champagne), ceinture bijou qui marque la taille.",
+    check: ["Deux couleurs différentes, ou la même pour un effet assorti"], q: "robe orientale dubai ceinture bijou" },
+  { name: "Parure complète", who: "Mariée (dot)", en: "Full gold set", ar: "tagm dhahab kamel", svg: parure(),
+    desc: "Collier (souvent plastron), bracelets rigides (joncs), boucles d'oreilles et bague, du même style.",
+    check: ["Poinçon 916 (22K) ou 750 (18K) sur chaque pièce", "Pesée de chaque pièce devant vous", "Facture pièce par pièce"], q: "parure or 22 carats mariage dubai" }
+];
+
+const REF_ITEMS = [
+  { name: "Kandoura (dishdasha)", who: "Hommes", svg: fig([head(), kandoura(), hands()]),
+    desc: "Tunique longue émiratie, blanche ou crème, avec un petit pompon au col.", check: ["Tissu épais qui ne laisse pas voir à travers", "Longueur : jusqu'aux chevilles"], q: "kandoura emirati" },
+  { name: "Bisht", who: "Marié, père de la mariée", svg: fig([head(), kandoura(), bisht(COL.dark, COL.gold)]),
+    desc: "Cape d'apparat légère, portée ouverte sur la kandoura, bordée de galons dorés sur les épaules et le devant.",
+    check: ["Broderie main bien plus chère que machine", "Le galon ne doit pas gratter ni se défaire"], q: "bisht gold embroidery" },
+  { name: "Ghutra et agal", who: "Hommes", svg: fig([ghutraBack(), kandoura(), head(), ghutraTop()]),
+    desc: "Foulard blanc (ou rouge et blanc, le shemagh) maintenu sur la tête par un double cordon noir, l'agal.",
+    check: ["Taille de l'agal selon le tour de tête"], q: "ghutra agal" },
+  { name: "Kofia", who: "Hommes", svg: fig([head(), kofia()]),
+    desc: "Bonnet cylindrique brodé, porté aux Comores et à Mayotte. Pas toujours disponible à Dubaï.",
+    check: ["Tour de tête", "Broderie régulière"], q: "kofia comorienne brodée" },
+  { name: "Jalabiya", who: "Mariée", svg: fig([head(), jalabiya(COL.night, COL.gold)]),
+    desc: "Robe longue ample à manches larges, broderie sur le buste.", check: ["Longueur en pouces (52 à 60)"], q: "jalabiya femme" },
+  { name: "Robe de cérémonie, caftan", who: "Mariée, mères, sœurs", svg: fig([head(), caftan(COL.emerald, COL.gold)]),
+    desc: "Robe longue plus travaillée : perles, cristaux, broderies dorées, ceinture bijou.", check: ["Solidité des perles", "Doublure"], q: "caftan dubai perlé" },
+  { name: "Abaya de soirée", who: "Mères", svg: fig([head(), abaya(COL.dark, COL.gold)]),
+    desc: "Long manteau ouvert, porté sur une robe, avec des bordures brodées ou perlées.", check: ["Bordures bien finies"], q: "abaya soirée brodée" },
+  { name: "Shayla", who: "Femmes", svg: fig([shaylaBack(COL.champagne), caftan(COL.champagne, COL.gold), head(), shaylaTop(COL.champagne)]),
+    desc: "Voile long assorti à la robe, souvent perlé sur les bords.", check: ["Même tissu ou même teinte que la robe"], q: "shayla perlée" },
+  { name: "Collier", who: "Parure", svg: svgW("0 0 120 120", necklace()), desc: "Souvent en plastron pour la dot : large, couvrant le haut du buste.", check: ["Fermoir solide"], q: "collier plastron or 22k" },
+  { name: "Bracelets (joncs)", who: "Parure", svg: svgW("0 0 120 120", bangles()), desc: "Bracelets rigides, souvent vendus par lots de 2, 4 ou 6.", check: ["Diamètre adapté au poignet"], q: "joncs or 22k" },
+  { name: "Boucles d'oreilles", who: "Parure", svg: svgW("0 0 120 120", earrings()), desc: "Pendantes, assorties au collier.", check: ["Poids : des boucles trop lourdes tirent l'oreille"], q: "boucles oreilles or 22k pendantes" },
+  { name: "Bague", who: "Parure", svg: svgW("0 0 120 120", ring()), desc: "Assortie au collier, parfois avec une pierre.", check: ["Taille du doigt (tour en mm)"], q: "bague or 22k" },
+  { name: "Écrin", who: "Parures", svg: ecrin(), desc: "Boîte rigide en velours pour présenter chaque parure. Souvent offerte par le bijoutier.", check: ["Taille adaptée au collier"], q: "écrin parure velours" },
+  { name: "Huile d'oud (attar)", who: "Cadeaux", svg: oud(), desc: "Parfum concentré en flacon, vendu au tola (environ 12 ml). Tient plus longtemps qu'un spray.", check: ["Sentir avant d'acheter", "Bouchon bien fermé pour la soute"], q: "attar oud flacon" },
+  { name: "Bakhoor et brûle-encens", who: "Cadeaux", svg: bakhoor(), desc: "Bois parfumé à brûler (bakhoor) et brûleur décoratif (mabkhara).", check: ["Brûleur bien emballé : il peut se casser"], q: "mabkhara bakhoor" },
+  { name: "Coffret de dattes", who: "Cadeaux", svg: dates(), desc: "Dattes, parfois fourrées, en coffret cadeau.", check: ["Date limite de consommation"], q: "coffret dattes dubai" }
+];
+
+function refCard(r){
+  const nm = r.en ? '<div class="names"><b>EN</b> ' + esc(r.en) + ' · <b>AR</b> ' + esc(r.ar) + "</div>" : namesHTML(r.name);
+  return '<div class="card refcard">' + r.svg + "<div><h4>" + esc(r.name) + "</h4>" + nm + '<div class="for">' + esc(r.who) + "</div>" +
+    "<p>" + esc(r.desc) + "</p>" + (r.check && r.check.length ? "<ul>" + r.check.map(c => "<li>" + esc(c) + "</li>").join("") + "</ul>" : "") +
+    '<a href="https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(r.q) + '" target="_blank" rel="noopener">Voir des photos ↗</a></div></div>';
+}
+function renderRefs(){
+  document.getElementById("refSets").innerHTML = REF_SETS.map(refCard).join("");
+  document.getElementById("refItems").innerHTML = REF_ITEMS.map(refCard).join("");
+}
+
+function renderAll(){
+  if (S().view && S().view.groupBy) document.getElementById("groupBy").value = S().view.groupBy;
+  renderSummary(); renderList(); renderConv(); renderSettings(); renderCalc(); renderRefs(); fitBody();
+}
 renderAll();
 
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {

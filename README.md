@@ -9,7 +9,7 @@ Petite application pour le téléphone, à utiliser dans les souks de Dubaï :
 - **Suivi du budget** : ce qui est dépensé et ce qui reste, pour l'or, les tenues et l'argent emporté à Dubaï.
 - Fonctionne **hors connexion** une fois ouverte une première fois.
 
-Aucune compilation n'est nécessaire : ce sont des fichiers web (HTML, JavaScript), publiés gratuitement par GitHub Pages.
+Aucune compilation n'est nécessaire : ce sont des fichiers web (HTML, JavaScript), publiés gratuitement par GitHub Pages directement depuis la branche `main`.
 
 ## Mettre l'application en ligne avec GitHub
 
@@ -24,8 +24,8 @@ Aucune compilation n'est nécessaire : ce sont des fichiers web (HTML, JavaScrip
    git remote add origin https://github.com/VOTRE-COMPTE/souk-dubai.git
    git push -u origin main
    ```
-3. Sur GitHub : **Settings > Pages > Build and deployment > Source : GitHub Actions**.
-4. Le workflow `.github/workflows/pages.yml` publie le site à chaque envoi. Après une minute, l'adresse apparaît dans l'onglet **Actions** ou dans **Settings > Pages** (du type `https://votre-compte.github.io/souk-dubai/`).
+3. Sur GitHub : **Settings > Pages > Build and deployment > Source : Deploy from a branch**, puis **Branch : main** et le dossier **/ (root)**, et **Save**.
+4. Après une ou deux minutes, l'adresse apparaît dans **Settings > Pages** (du type `https://votre-compte.github.io/souk-dubai/`). Chaque nouvel envoi sur `main` met le site à jour.
 
 ## L'installer sur le téléphone
 
@@ -72,6 +72,5 @@ Les données sont enregistrées **dans le navigateur du téléphone**. Elles ne 
 | `index.html` | Toute l'application (interface, calculs, sauvegarde) |
 | `manifest.webmanifest`, `icon.svg` | Installation sur l'écran d'accueil |
 | `sw.js` | Fonctionnement hors connexion |
-| `.github/workflows/pages.yml` | Publication automatique sur GitHub Pages |
 
 Les verdicts sont des aides à la négociation, pas des prix garantis.
